@@ -1,6 +1,6 @@
 # Mikombo - Documento de produto
 
-Versão 1.5 · 13 de dezembro de 2026 · Edgar
+Versão 1.6 · 14 de dezembro de 2026 · Edgar
 
 > **Nome:** Mikombo (decidido a 11/11/2026). Ver secção 9.
 
@@ -181,9 +181,9 @@ Não existe uma mesa simples, livre, sem contas e ativa. O Mikombo preenche esse
 | Armazenamento | IndexedDB ou sistema de ficheiros privado do browser (músicas), localStorage (preferências pequenas) |
 | Offline | Service worker com cache dos ficheiros da app |
 | Ecrã ligado | Screen Wake Lock API |
-| Dependências | Nenhuma. Sem frameworks, sem bibliotecas externas, sem pedidos de rede para fora do próprio endereço |
+| Dependências | Nenhuma. Sem frameworks, sem bibliotecas externas, sem pedidos de rede para fora do próprio endereço. As ferramentas do teste automático correm só no GitHub e não fazem parte da app |
 | Compilação | Nenhuma. O que está no repositório é o que é servido |
-| Alojamento | Cloudflare Pages, plano gratuito, ligado ao repositório GitHub |
+| Alojamento | Cloudflare (Pages ou Workers, a decidir na fase 2), plano gratuito, ligado ao repositório GitHub |
 | Código | GitHub, repositório público |
 | Licença | GPL-3.0 |
 | Distribuição extra | ZIP nas Releases do GitHub, para correr localmente ou alojar noutro lado |
@@ -230,7 +230,7 @@ No telemóvel, o cabo pode precisar de um adaptador USB-C → 3,5 mm **com DAC**
 
 | O quê | Onde |
 |---|---|
-| App (PWA) | `mix.mikombo.app` (Cloudflare Pages; endereço técnico `mikombo.pages.dev`) |
+| App (PWA) | `mix.mikombo.app` (Cloudflare; Pages, com endereço técnico `mikombo.pages.dev`, ou Workers, a decidir na fase 2) |
 | Site | `mikombo.app` (Carrd) |
 | Código | `github.com/edgarmatsilva/mikombo` |
 | Domínio | `mikombo.app`, na Cloudflare Registrar (~8 USD no 1.º ano, ~14 USD/ano depois). `.app` obriga a HTTPS, que a PWA já exige. |
@@ -285,44 +285,12 @@ Evitar: Product Hunt, redes de algoritmo, publicar tudo no mesmo dia.
 
 ## 13. Decisões tomadas
 
-| Data | Decisão |
-|---|---|
-| 10/11/2026 | App web (PWA) em vez de app Android nativa: metade do trabalho, sem risco de motor de áudio, um só código para todos os aparelhos. |
-| 10/11/2026 | Versão mínima com controlos à vista e uma função cada. |
-| 10/11/2026 | Pré-escuta incluída (fundamental). |
-| 11/11/2026 | Pré-escuta tem de ser ligada antes do CUE. |
-| 11/11/2026 | Nome provisório: Fadek. |
-| 11/11/2026 | Código público, GPL-3.0, GitHub + Cloudflare Pages, site em Carrd. |
-| 11/11/2026 | App e site só em inglês. |
-| 11/11/2026 | Só tema escuro. |
-| 11/11/2026 | Sem streaming de qualquer serviço. |
-| 11/11/2026 | Acrescentar: acerto automático de volume, saltar silêncio inicial, aviso de fim, robustez. |
-| 11/11/2026 | Site: direção inspirada no Vegga, adaptada à app. |
-| 11/11/2026 | Tablet com modo vertical, além do horizontal. |
-| 11/11/2026 | Nome Fadek abandonado: já em uso por um DJ ativo. |
-| 11/11/2026 | Rejeitados: Baremix (@ ocupado), Tablemix (empresa portuguesa homónima), Simplemix e Minimix (descritivos), Phonemix (lê-se "phoneme"), Mixoka (x lê-se ch em PT), Kizo (rapper), Kaombo (projeto petrolífero em Angola), Dekamba (soa a dicamba, herbicida), Dekombo ("combo" lê-se menu). |
-| 11/11/2026 | **Nome: Mikombo.** Domínio mikombo.app; app em mix.mikombo.app, site em mikombo.app. |
-| 11/11/2026 | Puxar-para-recarregar desativado (evita recarregar por acidente a meio de uma festa). |
-| 15/11/2026 | Logótipo: direção 03 "Palavra e anéis", ícone A (anéis sobrepostos com ponto) + palavra 2 ("o" desenhados como anéis); sem ponto nos tamanhos pequenos. |
-| 21/11/2026 | Limpeza do código (versão 21): repetições juntas e estilos mortos removidos, sem mudança visível nem de comportamento, confirmada por teste automático em 5 tamanhos de ecrã. |
-| 13/12/2026 | Logótipo aprovado e exportado, depois de afastar os anéis (centros em x 70 e 122 num ícone de 192) para os pontos não tocarem no outro disco. Letras convertidas em contornos (sem depender da fonte). |
-| 14/12/2026 | Domínio mikombo.app comprado no Cloudflare Registrar. |
-| 14/12/2026 | **Sets e géneros: "a pasta é a pen" (A + C).** Cada set é uma pasta (telemóvel, computador ou pen USB); o Mikombo lê artista, título e género das etiquetas dos ficheiros e filtra por género; editar só no ficheiro, com uma app de etiquetas (Ear Tag no computador, Musicolet no telemóvel). O carregamento uma a uma fica sempre ("OTHER FILE…", browsers sem suporte, teste falhado). Sem biblioteca com cópias no browser; fica como evolução possível, sem perda, se o uso real a pedir. |
-| 14/12/2026 | Site diz o público logo a seguir ao título ("For dinners and house parties. For people who love music but aren't DJs."), e o limite das funções ausentes acaba em "Not made for club sets." |
-| 14/12/2026 | SoundCloud fica fora do Mikombo: o leitor oficial só deixa tocar, saltar e mudar o volume (sem pré-escuta, EQ nem pitch), a API exige assinatura paga e servidor e as regras proíbem captar o som; e contrariaria os princípios Offline e Privada. O site não muda. |
-| 14/12/2026 | Projetos FOSS semelhantes (Vibes, WebMixer, Mixxx) ficam como referências nas fases 4, 5 e 9, não como código copiado; o que for aproveitado leva a nota de autoria em `THIRD-PARTY.md`. |
-| 14/12/2026 | Princípio 9, honesta sobre os limites: todas as dificuldades possíveis e reais dos utilizadores ficam escritas no site, com o porquê e a solução quando existe (secção 11.1). As limitações são o preço assumido da simplicidade. |
-| 14/12/2026 | Biblioteca: na ronda de passagem da fase 5, decidir entre cópias no browser e referência aos ficheiros originais, com um teste no CMF; e avisar no site e na app onde vivem as músicas. |
-| 14/12/2026 | Fase 2 espera pelo domínio: a app nasce já em mix.mikombo.app, sem passar por mikombo.pages.dev. |
-| 14/12/2026 | Licença na forma "GPL-3.0 or later" (recomendação da FSF; compatível com versões futuras da GPL). Sem registo nem autorização de ninguém: basta o ficheiro LICENSE e a nota no README. |
-| 13/12/2026 | Licença: mantém-se GPL-3.0 (não MIT). Quem distribuir uma versão alterada tem de a publicar com o código aberto; assim uma cópia com anúncios ou rastreio não fica escondida, e as melhorias de outros voltam a ser abertas. O nome e o logótipo Mikombo ficam fora da licença do código (dito no README). |
-| 13/12/2026 | **Método: o do Fokard em versão leve.** Blocos PARA O EDGAR e DECISÃO novos; `CLAUDE.md` curto e `PRODUTO.md` como documento único lido em cada sessão; cada mudança passa por teste automático e endereço de teste antes do "Merge" do Edgar; registo de erros antecipado para a fase 2. Fica de fora o peso que cansou no Fokard: especificação exaustiva, mockups de tudo, calendário rígido. |
+Em `DECISOES.md`.
 
 ---
 
 ## 14. Questões em aberto
 
-- Comprar mikombo.app.
 - Nome nas redes (@mikombo ocupado no Instagram).
 - Significado de "mikombo" em suaíli (provavelmente banal; confirmar com um falante, se possível).
 - Modelo exato do tablet Lenovo.
