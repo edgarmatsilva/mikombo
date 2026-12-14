@@ -6,5 +6,7 @@
   "assets": { "directory": "." },
   "workers_dev": true,
   "preview_urls": true,
+  // Required by `wrangler preview` (Workers Builds preview command). Empty: static files need no preview-only settings.
+  "previews": {},
   "routes": [{ "pattern": "mix.mikombo.app", "custom_domain": true }]
 }

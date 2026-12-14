@@ -183,7 +183,7 @@ Não existe uma mesa simples, livre, sem contas e ativa. O Mikombo preenche esse
 | Ecrã ligado | Screen Wake Lock API |
 | Dependências | Nenhuma. Sem frameworks, sem bibliotecas externas, sem pedidos de rede para fora do próprio endereço. As ferramentas do teste automático correm só no GitHub e não fazem parte da app |
 | Compilação | Nenhuma. O que está no repositório é o que é servido |
-| Alojamento | Cloudflare Workers com ficheiros estáticos (static assets), plano gratuito, ligado ao repositório GitHub (Workers Builds); configuração em `wrangler.jsonc`, ficheiros fora do site em `.assetsignore` |
+| Alojamento | Cloudflare Workers com ficheiros estáticos (static assets), plano gratuito, ligado ao repositório GitHub (Workers Builds); configuração em `wrangler.jsonc` (com o bloco `previews`, que o `npx wrangler preview` exige), ficheiros fora do site em `.assetsignore`; publicação com `npx wrangler deploy`, pré-visualização de cada pedido com `npx wrangler preview` |
 | Código | GitHub, repositório público |
 | Licença | GPL-3.0 |
 | Distribuição extra | ZIP nas Releases do GitHub, para correr localmente ou alojar noutro lado |
