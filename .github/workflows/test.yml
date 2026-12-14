@@ -1,0 +1,31 @@
+# Comparison test: the same gestures on the reference version (tests/REFERENCE) and on this
+# version, in 5 screen sizes; any difference on screen, in the page or in the sound fails it.
+name: Test
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  comparison:
+    name: comparison test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the reference version is read from git history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+        working-directory: tests
+      - run: npx playwright install --with-deps --only-shell chromium
+        working-directory: tests
+      - run: node tests/compare.mjs
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: differences
+          path: tests/out/

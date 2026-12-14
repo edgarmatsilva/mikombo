@@ -24,6 +24,7 @@ Secções do `PRODUTO.md`: 1 frase · 2 porque existe · 3 para quem · 4 princ�
 | `icons/`, `brand/` | Ícones da app e logótipo (uso em `brand/README.md`). |
 | `README.md`, `LICENSE` | Apresentação (inglês) e GPL-3.0 (o README diz "or later"). |
 | `PRODUTO.md`, `FASES.md`, `DECISOES.md` | Produto, fases, decisões. |
+| `tests/`, `.github/workflows/test.yml` | Teste de comparação (Playwright, só no GitHub e em desenvolvimento): os mesmos gestos na versão de referência (`tests/REFERENCE`, um commit) e na atual, em 5 tamanhos; compara ecrã, DOM, grafo de áudio e leitores. Correr: `cd tests && npm ci && npm test`; `npm run self` confirma que o teste é estável. Mudança visível de propósito: atualizar `tests/REFERENCE` no mesmo pedido e dizê-lo na descrição. |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare Workers: configuração e ficheiros que ficam fora do site (documentos, testes, `brand/`). |
 
 ## Regras invioláveis

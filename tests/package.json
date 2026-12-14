@@ -1,0 +1,13 @@
+{
+  "name": "mikombo-tests",
+  "private": true,
+  "description": "Comparison test for Mikombo. Runs only in development and on GitHub Actions; never part of the app.",
+  "type": "module",
+  "scripts": {
+    "test": "node compare.mjs",
+    "self": "node compare.mjs --self"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

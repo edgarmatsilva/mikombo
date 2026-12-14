@@ -16,8 +16,8 @@ Do protótipo atual ("Mesa Simples", no claude.ai) até à app instalável no en
 
 **Plano confirmado (14/12/2026), um pedido (pull request) por passo, cada um só depois do "Merge" do anterior:**
 1. Documentação: `CLAUDE.md`, regra dos passos, README, reorganização para gastar pouco contexto. *(feito, 14/12)*
-2. ~~DECISÃO Cloudflare Pages ou Workers~~ (decidido: Workers, 14/12); `wrangler.jsonc` e `.assetsignore`; ligar o repositório com builds de pré-visualização e `mix.mikombo.app`. *(em curso)*
-3. Teste automático no GitHub Actions, que compara tudo com a v21, e regra que bloqueia o "Merge" enquanto falha.
+2. ~~DECISÃO Cloudflare Pages ou Workers~~ (decidido: Workers, 14/12); `wrangler.jsonc` e `.assetsignore`; ligar o repositório com builds de pré-visualização e `mix.mikombo.app`. *(feito, 14/12)*
+3. Teste automático no GitHub Actions, que compara tudo com a v21, e regra que bloqueia o "Merge" enquanto falha. *(em curso)*
 4. Separar o protótipo em `index.html`, `style.css`, `audio.js`, `app.js` (até ~400 linhas cada), sem mudar nada.
 5. Tirar o cabeçalho que o claude.ai acrescentou ao `index.html`, num pedido à parte.
 6. Registo de erros.
@@ -55,7 +55,7 @@ PARA O EDGAR
 
 ## Estado atual
 
-- **Fase 2 (14/12):** em curso. Pedido 1 (documentação) feito; Workers decidido; pedido 2 (alojamento) aberto.
+- **Fase 2 (14/12):** em curso. Pedidos 1 (documentação) e 2 (Cloudflare Workers, app em mix.mikombo.app) feitos; pedido 3 (teste automático) aberto.
 - **Domínio (14/12):** mikombo.app comprado no Cloudflare. Fase 2 desbloqueada.
 - **Método (13/12):** o do Fokard em versão leve (ver "Como se trabalha"), a montar na fase 2.
 - **Fase 0:** quase fechada. Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. Falta: tablet nas duas orientações, sessão de 1 hora, chamada com Não incomodar.
@@ -68,7 +68,7 @@ PARA O EDGAR
 
 ```
 PRÓXIMO PASSO
-- Fase 2: pedido 2 (Cloudflare Workers em mix.mikombo.app), depois pedido 3 (teste automático).
+- Fase 2: pedido 3 (teste automático e regra no GitHub), depois pedido 4 (separar em ficheiros).
 - Em paralelo: fechar a fase 0 (tablet, sessão de 1 hora, chamada com Não incomodar).
 ```
 
