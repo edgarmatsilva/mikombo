@@ -1,10 +1,76 @@
 # Mikombo - Fases de desenvolvimento
 
-Versão 1.5 · 13 de dezembro de 2026 · Edgar
+Versão 1.6 · 14 de dezembro de 2026 · Edgar
 
 > **Nome:** Mikombo (decidido a 11/11/2026).
 
 Do protótipo atual ("Mesa Simples", no claude.ai) até à app instalável no endereço próprio e ao site no Carrd.
+
+**Como ler:** em cada conversa, só a secção "Fase atual" (logo abaixo). O resto só na ronda de passagem ou quando for preciso. Fases fechadas (1 e 3) em `docs/arquivo/fases-fechadas.md`; decisões em `DECISOES.md`.
+
+---
+
+## Fase atual: Fase 2 - Repositório e endereço
+
+**Ronda de passagem (14/12/2026):** o passo 1 já está feito (falta só o README); o teste de 21/11 não estava guardado e é refeito (Playwright, só no GitHub Actions); os ficheiros de áudio do teste são gerados pelo próprio teste ou CC0, nunca música com direitos; o Google Fonts fica até à fase 4; o `strings.js` fica para a fase 8; Pages ou Workers decide-se antes de ligar o alojamento. Ver `DECISOES.md`.
+
+**Plano confirmado (14/12/2026), um pedido (pull request) por passo, cada um só depois do "Merge" do anterior:**
+1. Documentação: `CLAUDE.md`, regra dos passos, README, reorganização para gastar pouco contexto. *(em curso)*
+2. DECISÃO Cloudflare Pages ou Workers; depois ligar o repositório e `mix.mikombo.app`.
+3. Teste automático no GitHub Actions, que compara tudo com a v21, e regra que bloqueia o "Merge" enquanto falha.
+4. Separar o protótipo em `index.html`, `style.css`, `audio.js`, `app.js` (até ~400 linhas cada), sem mudar nada.
+5. Tirar o cabeçalho que o claude.ai acrescentou ao `index.html`, num pedido à parte.
+6. Registo de erros.
+7. Teste no CMF e no tablet, em `mix.mikombo.app`.
+
+**Conteúdo (plano original)**
+1. *(Feito a 14/12/2026: repositório criado com `LICENSE`; o README entra no pedido 1.)* Criar o repositório público `edgarmatsilva/mikombo`, com licença GPL-3.0 (confirmada a 13/12/2026): escolher "GNU General Public License v3.0" na lista do GitHub ao criar o repositório (cria o ficheiro `LICENSE`). O README diz: "Copyright (C) 2026 Edgar Silva. Licensed under GPL-3.0-or-later. The Mikombo name and logo are not covered by the code license." 
+2. Pôr lá: o protótipo atual (a versão 21 publicada no claude.ai, de 21/11/2026, com a limpeza do código; não a cópia `mikombo-prototipo.html` anterior), renomeado `index.html`, `PRODUTO.md`, `FASES.md`, e um `CLAUDE.md` curto (menos de ~80 linhas) com as regras invioláveis, o mapa dos ficheiros, a fase atual e o que ler em cada conversa. A lista de regras que aqui estava passou para o próprio `CLAUDE.md`.
+3. **Teste automático:** o teste de comparação usado na limpeza de 21/11 passa a ficar no repositório e a correr no GitHub em cada pedido (pitch, volume, knobs, crossfader, teclado, CUE sem split, split, PLAY, barra em modo fino, ficheiros reais para o volume e o silêncio; 5 tamanhos de ecrã). Os ficheiros de áudio são gerados pelo próprio teste (tons e silêncios sintetizados) ou CC0, nunca música com direitos.
+4. Separar o protótipo em ficheiros (HTML, CSS, JS), sem mudar o comportamento. O teste automático confirma que nada mudou.
+5. Decidir entre Cloudflare Pages e Workers (DECISÃO A/B) e ligar o repositório: cada pedido ganha um endereço de teste; o "Merge" publica a versão oficial.
+6. **Registo de erros (antecipado da fase 7):** a app guarda no aparelho os últimos erros (com hora, aparelho e browser) e mostra-os num ecrã simples, aberto a partir do aviso de erro, com um botão para copiar o texto e colá-lo na conversa. Sem nenhum envio pela rede.
+7. Testar a app no novo endereço, no CMF e no tablet.
+
+**Decisão importante: o endereço definitivo**
+O browser guarda por endereço a app instalada e a licença para ler a pasta do set (fase 5). Se a app mudar de endereço, é preciso reinstalar e voltar a escolher a pasta.
+
+| Opção | Custo | Consequência |
+|---|---|---|
+| A. Comprar o domínio já e usar `mix.mikombo.app` desde o início (recomendado) | Preço do domínio (~1 ano) | Endereço definitivo; nunca há reimportação. |
+| B. Começar em `mikombo.pages.dev` (grátis) e mudar na fase 11 | Zero até à fase 11 | Uma reimportação das músicas (só tu, nessa altura). |
+
+**Recomendação:** B, se ainda houver dúvida sobre abrir ao público; A, se já tiveres a certeza. Para uso pessoal, reimportar uma vez é um incómodo pequeno.
+
+**Decidido (14/12/2026): A.** A fase 2 só começa depois de comprado o mikombo.app; a app fica em `mix.mikombo.app` desde o início.
+
+**Entregável:** app a funcionar no endereço próprio, com publicação automática.
+
+```
+PARA O EDGAR
+- Rever e fazer "Merge" de cada pedido; ligar o Cloudflare e o domínio quando chegar o passo 2.
+```
+
+---
+
+## Estado atual
+
+- **Fase 2 (14/12):** em curso. Plano confirmado; pedido 1 (documentação) aberto.
+- **Domínio (14/12):** mikombo.app comprado no Cloudflare. Fase 2 desbloqueada.
+- **Método (13/12):** o do Fokard em versão leve (ver "Como se trabalha"), a montar na fase 2.
+- **Fase 0:** quase fechada. Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. Falta: tablet nas duas orientações, sessão de 1 hora, chamada com Não incomodar.
+- **Fase 1:** fechada. Nome Mikombo; mikombo.app comprado a 14/12.
+- **Fase 3:** fechada a 13/12. Logótipo A + 2 aprovado e exportado (`mikombo-logo.zip`, para `icons/` e `brand/` no repositório).
+- **Fases 6 e 7:** adiantadas no protótipo, porque não dependem do nome.
+- **Por fazer em código:** fase 4 (instalável), fase 5 (sets e géneros), resto da fase 7 (retomar a sessão, teste de 2 horas), fase 8 (textos num só ficheiro) e o MIDI da fase 9.
+- Protótipo: "Mikombo" publicado no claude.ai, versão 21 (21/11/2026, código limpo sem mudanças visíveis). É a base do código da fase 2.
+- Mockups do site: canvas "Mikombo - site" no claude.ai.
+
+```
+PRÓXIMO PASSO
+- Fase 2: pedido 1 (documentação), depois DECISÃO Pages ou Workers e ligação a mix.mikombo.app.
+- Em paralelo: fechar a fase 0 (tablet, sessão de 1 hora, chamada com Não incomodar).
+```
 
 ---
 
@@ -15,52 +81,22 @@ O método do Fokard em versão leve (decidido a 13/12/2026): fica o que lá func
 ### Em cada ronda
 
 1. **O Edgar** descreve o que quer mudar ou o que correu mal, de preferência com captura de ecrã.
-2. **O Claude** lê `CLAUDE.md` e `PRODUTO.md`, apresenta as opções (quando existem) num bloco DECISÃO e espera pela resposta.
+2. **O Claude** lê `CLAUDE.md` (e só as secções de `PRODUTO.md` e `FASES.md` que a tarefa pede), apresenta as opções (quando existem) num bloco DECISÃO e espera pela resposta.
 3. **O Edgar** decide.
 4. **O Claude** faz uma só alteração, pequena e testável, num pedido (pull request) com mensagem clara.
 5. **O teste automático** corre no GitHub (menos de 1 min, browser simulado): mexe em todos os controlos em vários tamanhos de ecrã e carrega ficheiros reais. Se algo partir, o pedido fica parado e o Claude corrige antes de te pedir alguma coisa.
-6. **O Cloudflare Pages** cria um endereço de teste só para esse pedido. A versão oficial não muda.
+6. **O Cloudflare** (Pages ou Workers, decisão da fase 2) cria um endereço de teste só para esse pedido. A versão oficial não muda.
 7. **O Edgar** abre o endereço de teste no telemóvel ou no tablet e experimenta.
 8. **Se estiver bom,** o Edgar carrega em "Merge" no GitHub e a versão oficial é publicada em 1-2 minutos. Se não, diz o que falhou e volta-se ao passo 4.
 
-### Blocos de fim de ronda
+### Blocos, regras e passos para o Edgar
 
-O Claude termina sempre com este bloco (uma só ação de cada vez):
+Estão no `CLAUDE.md` (lido em cada conversa).
 
-```
-━━ PARA O EDGAR ━━
-Onde estamos: Fase X · o que está em curso
-Feito: o que ficou feito nesta ronda.
-Agora (1 coisa): a única ação do Edgar.
-Depois diz: "a frase exata para responder"
-Tempo: ~N min
-A seguir: o que vem depois.
-```
+### Como abrir uma conversa
 
-Quando há uma decisão, antes desse bloco:
-
-```
-━━ DECISÃO ━━
-A pergunta, numa linha.
-A) Opção (recomendo, porque …)
-B) Opção
-Responde só A ou B.
-```
-
-### Regras
-
-- **Tudo com indicações claras e passo a passo (regra do Edgar, 14/12/2026):** qualquer coisa que o Edgar tenha de fazer, seja no GitHub, no Cloudflare, no Carrd, no telemóvel ou noutro sítio, vem em passos numerados, com: onde está (site ou app, menu, botão, pelo nome exato que aparece no ecrã), o que escrever ou escolher, e o que deve ver no fim para saber que correu bem. Nada se dá por sabido.
-- Uma mudança de cada vez, testada no aparelho antes da seguinte. Decisões apresentadas uma de cada vez.
-- Uma conversa por fase. A memória do projeto vive no repositório (`CLAUDE.md`, `PRODUTO.md`), não na conversa.
-- **Ronda de passagem** no início de cada fase, sem código: "o que no plano desta fase já não faz sentido, depois do que o uso ensinou?" O resultado entra no `PRODUTO.md` antes de começar.
-- **Diagnóstico com dados, não com palpites:** quando algo falha, primeiro lê-se o registo de erros da app; só depois se corrige.
-- **Peso leve:** o protótipo é a especificação. Mockups só para ecrãs novos (por exemplo, a lista do set). Não se especifica o que o uso ainda não pediu.
-- Depois do uso real, o que não foi usado sai, mesmo que tenha dado trabalho a fazer.
-- Nada de bibliotecas, dependências ou pedidos de rede externos.
-- Nenhum controlo novo sem passar o critério: "ajuda a fazer uma transição melhor sem acrescentar um controlo?"
-- Se uma ronda falhar duas vezes seguidas na mesma coisa, pára-se e revê-se a abordagem em vez de insistir.
-- Decisões novas ficam registadas na secção 13 de `PRODUTO.md`.
-- Ao iniciar uma sessão nova com o Claude Code: indicar o repositório e pedir que leia `CLAUDE.md` e `PRODUTO.md` antes de qualquer alteração. `FASES.md` (este documento) só se lê na ronda de passagem.
+- **Ronda normal:** "Mikombo, fase N. Lê o CLAUDE.md." e depois o pedido (com captura de ecrã, se houver).
+- **Início de uma fase:** "Mikombo, fase N, ronda de passagem. Lê o CLAUDE.md." O Claude lê então a secção dessa fase no `FASES.md` inteira e propõe o plano antes de qualquer código.
 
 ### Ferramentas
 
@@ -80,9 +116,9 @@ Responde só A ou B.
 | # | Fase | Horas (Claude + Edgar) | Ponto de decisão |
 |---|---|---|---|
 | 0 | Validar o protótipo | 1-2 | Continuar? |
-| 1 | Nome novo, marca e domínio | 2-3 | Nome final e terminação do domínio |
-| 2 | Repositório e endereço | 2-3 | Comprar o domínio já ou depois |
-| 3 | Logótipo | 2-4 | Escolha entre 3 direções |
+| 1 | Nome novo, marca e domínio (fechada, arquivo) | 2-3 | Nome final e terminação do domínio |
+| 2 | Repositório e endereço | 2-3 | Pages ou Workers (domínio: decidido, comprado) |
+| 3 | Logótipo (fechada, arquivo) | 2-4 | Escolha entre 3 direções |
 | 4 | App instalável (PWA) | 2-4 | - |
 | 5 | Sets e géneros (a pasta é a pen) | 3-5 | - |
 | 6 | Qualidade da transição | 4-6 | - |
@@ -117,116 +153,6 @@ Responde só A ou B.
 ```
 PARA O EDGAR
 - Abrir a Mesa Simples no tablet e no Firefox do CMF, e anotar o que notares.
-```
-
----
-
-## Fase 1 - Nome novo, marca e domínio
-
-**Estado: nome decidido (11 nov.): Mikombo.** TMview limpo, sem apps no Google Play nem no F-Droid, mikombo.app livre, @mikombo ocupado no Instagram. Domínio mikombo.app comprado a 14/12/2026 (Cloudflare Registrar).
-
-**Ponto de partida:** o nome Fadek está ocupado no mesmo mundo da app (DJ Fadek, ativo) e soa igual a FADEC (aviação). É preciso um nome novo, em inglês, antes do domínio, do logótipo e do repositório.
-
-**Conteúdo**
-0. **Lista curta de nomes** (3-5), com o significado de cada um e uma primeira pesquisa na web, no GitHub e nas lojas de apps. A pesquisa inclui redes sociais e artistas, onde o DJ Fadek apareceu.
-1. **Marcas registadas:** pesquisar o nome no TMview (marcas da UE e nacionais), na base do INPI (Portugal) e na WIPO Global Brand Database, nas classes de software e música (9, 41, 42).
-2. **Apps:** Google Play, F-Droid, App Store.
-3. **Código:** GitHub (repositórios e organizações com o nome).
-4. **Redes onde vais divulgar:** Mastodon, Reddit (nome de utilizador ou comunidade).
-5. **Domínios:** disponibilidade e preço em `.app`, `.eu` e `.pt`.
-   - `.app` obriga a HTTPS (sem problema com o Cloudflare) e lê-se bem para uma app.
-   - `.eu` foi a escolha barata no Vegga.
-   - `.pt` é mais local; para um projeto só em inglês, pouco indicado.
-   - Comprar onde for mais barato a longo prazo (atenção ao preço de renovação, não só ao do primeiro ano). O Cloudflare Registrar vende ao preço de custo, se tiver a terminação escolhida.
-
-**O Claude faz:** as pesquisas possíveis, uma tabela com resultados e preços, e uma recomendação.
-
-**Entregável:** nome confirmado, terminação escolhida, preço anual conhecido.
-
-**Ponto de decisão:** nome final e terminação.
-
-```
-PARA O EDGAR
-- Confirmar o nome e escolher a terminação do domínio a partir da tabela.
-```
-
----
-
-## Fase 2 - Repositório e endereço
-
-**Conteúdo**
-1. Criar o repositório público `edgarmatsilva/mikombo`, com licença GPL-3.0 (confirmada a 13/12/2026): escolher "GNU General Public License v3.0" na lista do GitHub ao criar o repositório (cria o ficheiro `LICENSE`). O README diz: "Copyright (C) 2026 Edgar Silva. Licensed under GPL-3.0-or-later. The Mikombo name and logo are not covered by the code license." 
-2. Pôr lá: o protótipo atual (a versão 21 publicada no claude.ai, de 21/11/2026, com a limpeza do código; não a cópia `mikombo-prototipo.html` anterior), renomeado `index.html`, `PRODUTO.md`, `FASES.md`, e um `CLAUDE.md` curto (~20 linhas) com as regras invioláveis:
-   - sem dependências, sem frameworks, sem pedidos de rede externos, sem estatísticas;
-   - ficheiros pequenos e legíveis (até ~400 linhas): `index.html`, `style.css`, `app.js`, `audio.js`, `library.js`, `strings.js`, `sw.js`, `manifest.webmanifest`, `icons/`;
-   - todos os textos da interface num só ficheiro (`strings.js`), em inglês;
-   - o critério para controlos novos;
-   - blocos de fim de ronda (PARA O EDGAR e DECISÃO, ver "Como se trabalha");
-   - tudo o que o Edgar tiver de fazer vem passo a passo, numerado, com o nome exato dos botões e o que deve ver no fim;
-   - ler sempre `PRODUTO.md`; `FASES.md` só na ronda de passagem; cada facto num só sítio; decisões registadas não se reabrem sem o Edgar pedir;
-   - nada chega à versão oficial sem passar no teste automático e sem o "Merge" do Edgar.
-3. **Teste automático:** o teste de comparação usado na limpeza de 21/11 passa a ficar no repositório e a correr no GitHub em cada pedido (pitch, volume, knobs, crossfader, teclado, CUE sem split, split, PLAY, barra em modo fino, ficheiros reais para o volume e o silêncio; 5 tamanhos de ecrã).
-4. Separar o protótipo em ficheiros (HTML, CSS, JS), sem mudar o comportamento. O teste automático confirma que nada mudou.
-5. Ligar o repositório ao Cloudflare Pages: cada pedido ganha um endereço de teste; o "Merge" publica a versão oficial.
-6. **Registo de erros (antecipado da fase 7):** a app guarda no aparelho os últimos erros (com hora, aparelho e browser) e mostra-os num ecrã simples, aberto a partir do aviso de erro, com um botão para copiar o texto e colá-lo na conversa. Sem nenhum envio pela rede.
-7. Testar a app no novo endereço, no CMF e no tablet.
-
-**Decisão importante: o endereço definitivo**
-O browser guarda por endereço a app instalada e a licença para ler a pasta do set (fase 5). Se a app mudar de endereço, é preciso reinstalar e voltar a escolher a pasta.
-
-| Opção | Custo | Consequência |
-|---|---|---|
-| A. Comprar o domínio já e usar `mix.mikombo.app` desde o início (recomendado) | Preço do domínio (~1 ano) | Endereço definitivo; nunca há reimportação. |
-| B. Começar em `mikombo.pages.dev` (grátis) e mudar na fase 11 | Zero até à fase 11 | Uma reimportação das músicas (só tu, nessa altura). |
-
-**Recomendação:** B, se ainda houver dúvida sobre abrir ao público; A, se já tiveres a certeza. Para uso pessoal, reimportar uma vez é um incómodo pequeno.
-
-**Decidido (14/12/2026): A.** A fase 2 só começa depois de comprado o mikombo.app; a app fica em `mix.mikombo.app` desde o início.
-
-**Entregável:** app a funcionar no endereço próprio, com publicação automática.
-
-```
-PARA O EDGAR
-- Criar o repositório no GitHub (o Claude guia passo a passo) e escolher A ou B.
-```
-
----
-
-## Fase 3 - Logótipo
-
-**Estado (13 dez.): fechada.** Direção 03 "Palavra e anéis", combinação A + 2, aprovada a 13/12/2026 depois da correção dos pontos. Ficheiros exportados em `mikombo-logo.zip`, que entra no repositório na fase 2: `icons/` (ícones da app, favicon, Apple, imagem de partilha) e `brand/` (SVG do logótipo, README com o uso e os scripts que os geram).
-- **Ícone (A):** dois anéis sobrepostos, azul (A) e laranja (B, por cima), cada um com um ponto ao centro - lêem-se como dois discos com o eixo do prato. Placa #111214 com cantos arredondados.
-- **Palavra (2):** "mikombo" em Space Grotesk 700; os dois "o" são os mesmos anéis do ícone, com o tamanho e a grossura exatos do "o" da fonte.
-- **Regra de tamanhos:** com ponto a partir de 96 px (ícone) e de 40 px (palavra); abaixo disso, sem ponto. A 32 e 16 px, anéis mais grossos e afastados.
-- **Ponto proposto:** r7 (em 192), em vez do r5 da ronda 1, para se ver ao tamanho real do telemóvel.
-- **Correção de 13/12:** com o ponto r7, o ponto azul tocava no anel laranja e o laranja no azul. Os anéis afastaram-se um pouco (centros em x 70 e 122, em vez de 72 e 120, num ícone de 192): fica uma folga de 2 px entre cada ponto e o anel do outro disco, em todos os tamanhos com ponto.
-- **Uma cor:** o disco da frente tapa o de trás, com uma folga, para os dois não se fundirem.
-- **Porquê:** o ponto transforma o anel em disco (comunica "DJ, dois decks"); sem ponto (variante D) era mais limpo mas ambíguo (elos, óculos, infinito). A palavra 2 repete os discos no próprio nome. A versão sem ponto continua a existir nos tamanhos pequenos.
-- **Rejeitadas:** monograma A B (01), crossfader (02), anéis entrelaçados (B), traço fino (C), palavra com "o" só colorido (1).
-
-**Conteúdo**
-1. **Direções (3 propostas num canvas de design):**
-   - **Monograma A B:** os dois quadrados das cores dos decks, com contorno preto e cantos arredondados como os botões da app.
-   - **Crossfader:** um traço horizontal com a pega ao centro, entre um ponto azul e um ponto laranja.
-   - **Palavra:** "mikombo" em Space Grotesk, com um detalhe (por exemplo, os dois "o" com as cores A/B, como dois pratos).
-2. **Testes de cada direção:** a 48 px (ícone no ecrã inicial), a 16 px (separador do browser), sobre fundo escuro (app) e claro (site), a preto e branco.
-3. **Refinar a direção escolhida** (1-2 rondas).
-4. **Exportar:**
-   - SVG principal (logótipo completo e símbolo);
-   - ícones da app: 192 × 192 e 512 × 512 px, versão "maskable" (com margem de segurança para o Android recortar em círculo ou quadrado), versão monocromática (ícones temáticos do Android);
-   - favicon (32 e 16 px) e ícone Apple (180 px);
-   - imagem para partilhas (1200 × 630 px), usada quando o link aparece em redes e mensagens.
-5. Pôr os ficheiros em `icons/` no repositório.
-
-**Nota:** Space Grotesk tem licença livre (OFL), pode ser usada no logótipo.
-
-**Entregável:** logótipo e todos os ícones no repositório.
-
-**Ponto de decisão:** escolha entre as três direções.
-
-```
-PARA O EDGAR
-- Escolher uma das 3 direções (ou pedir mistura de duas).
 ```
 
 ---
@@ -455,23 +381,3 @@ PARA O EDGAR
 | Limite novo descoberto (uso, relatos) | Acrescentar à lista do site (`PRODUTO.md` 11.1) com o porquê e a solução, na mesma ronda em que é confirmado. |
 | Domínio | Renovação anual. Ativar renovação automática. |
 | Versões | Etiqueta `vX.Y.Z` e ZIP nas Releases a cada conjunto de alterações. |
-
----
-
-## Estado atual
-
-- **Domínio (14/12):** mikombo.app comprado no Cloudflare. Fase 2 desbloqueada.
-- **Método (13/12):** o do Fokard em versão leve (ver "Como se trabalha"), a montar na fase 2.
-- **Fase 0:** quase fechada. Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. Falta: tablet nas duas orientações, sessão de 1 hora, chamada com Não incomodar.
-- **Fase 1:** fechada. Nome Mikombo; mikombo.app comprado a 14/12.
-- **Fase 3:** fechada a 13/12. Logótipo A + 2 aprovado e exportado (`mikombo-logo.zip`, para `icons/` e `brand/` no repositório).
-- **Fases 6 e 7:** adiantadas no protótipo, porque não dependem do nome.
-- **Por fazer em código:** fase 4 (instalável), fase 5 (sets e géneros), resto da fase 7 (retomar a sessão, teste de 2 horas), fase 8 (textos num só ficheiro) e o MIDI da fase 9.
-- Protótipo: "Mikombo" publicado no claude.ai, versão 21 (21/11/2026, código limpo sem mudanças visíveis). É a base do código da fase 2.
-- Mockups do site: canvas "Mikombo - site" no claude.ai.
-
-```
-PRÓXIMO PASSO
-- Fase 2, numa conversa nova: repositório edgarmatsilva/mikombo, teste automático, Cloudflare Pages em mix.mikombo.app, endereço de teste por pedido, registo de erros.
-- Em paralelo: fechar a fase 0 (tablet, sessão de 1 hora, chamada com Não incomodar).
-```
