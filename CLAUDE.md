@@ -18,13 +18,13 @@ Secções do `PRODUTO.md`: 1 frase · 2 porque existe · 3 para quem · 4 princ�
 
 | Ficheiro | O que é |
 |---|---|
-| `index.html` | Protótipo v21: a app inteira. Tem no topo o cabeçalho que o claude.ai acrescentou; fica até a separação em ficheiros provar que nada muda. |
-| `style.css`, `audio.js`, `app.js` | Fase 2: resultado da separação do `index.html`. |
+| `index.html` | Estrutura da página (v21). Ainda tem no topo o cabeçalho que o claude.ai acrescentou (sai no pedido 5 da fase 2). |
+| `style.css`, `audio.js`, `controls.js`, `app.js` | Aspeto; som (decks, grafo, silêncio, nível); controlos (desenho, faders, knobs, barra, nudge); ligação de tudo, robustez e demos. Scripts clássicos, carregados por esta ordem, partilham os nomes de topo (não módulos, para correr de uma cópia local). |
 | `strings.js`, `library.js`, `sw.js`, `manifest.webmanifest` | Fases 8, 5 e 4. |
 | `icons/`, `brand/` | Ícones da app e logótipo (uso em `brand/README.md`). |
 | `README.md`, `LICENSE` | Apresentação (inglês) e GPL-3.0 (o README diz "or later"). |
 | `PRODUTO.md`, `FASES.md`, `DECISOES.md` | Produto, fases, decisões. |
-| `tests/`, `.github/workflows/test.yml` | Teste de comparação (Playwright, só no GitHub e em desenvolvimento): os mesmos gestos na versão de referência (`tests/REFERENCE`, um commit) e na atual, em 5 tamanhos; compara ecrã, DOM, grafo de áudio e leitores. Correr: `cd tests && npm ci && npm test`; `npm run self` confirma que o teste é estável. Mudança visível de propósito: atualizar `tests/REFERENCE` no mesmo pedido e dizê-lo na descrição. |
+| `tests/`, `.github/workflows/test.yml` | Teste de comparação (Playwright, só no GitHub e em desenvolvimento): os mesmos gestos na versão de referência (`tests/REFERENCE`, um commit) e na atual, em 5 tamanhos; compara ecrã, DOM, grafo de áudio e leitores. Correr: `cd tests && npm ci && npm test`; `npm run self` confirma que o teste é estável. |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare Workers: configuração e ficheiros que ficam fora do site (documentos, testes, `brand/`). |
 
 ## Regras invioláveis
@@ -46,6 +46,14 @@ Secções do `PRODUTO.md`: 1 frase · 2 porque existe · 3 para quem · 4 princ�
 - Peso leve: o protótipo é a especificação; mockups só para ecrãs novos; não se especifica o que o uso ainda não pediu. Depois do uso real, o que não foi usado sai.
 - Se uma ronda falhar duas vezes seguidas na mesma coisa, pára-se e revê-se a abordagem.
 - **Passos para o Edgar (regra de 14/12/2026):** o que o Edgar tiver de fazer vem em passos numerados, ao nível do que fazer e onde. Ele sabe usar o GitHub, o Claude e o Cloudflare: não detalhar ações básicas. Detalhar só configurações novas ou pouco evidentes. Se tiver uma dúvida específica, ele pergunta.
+
+## Mudança de propósito na app: avançar a referência do teste
+
+1. A descrição do pedido diz antes, para cada ponto de controlo que vai mudar: o quê (ecrã, DOM, áudio, leitores) e porquê.
+2. Primeiro commit: a mudança, com `tests/REFERENCE` intacto. O teste falha e mostra as diferenças; qualquer diferença fora da lista é um erro, corrigido antes de pedir o OK.
+3. Segundo commit, só depois do OK do Edgar: `tests/REFERENCE` passa a apontar para o primeiro commit.
+4. A descrição fica autossuficiente (os artefactos do Actions expiram): a lista, o porquê e o resultado ("referência aprovada em DD/MM").
+5. Nunca se apagam pontos de controlo nem se afrouxa a tolerância para fazer passar; gestos novos entram no fim do guião. Pedidos que não devem mudar a app nunca tocam na referência.
 
 ## Blocos de fim de ronda
 
