@@ -270,6 +270,7 @@ O Mikombo assume limitações técnicas como preço da simplicidade. Cada limita
 | Sem sync, BPM nem formas de onda | De propósito: menos controlos, menos para aprender | Acertar o ritmo de ouvido, ou transições por fade |
 | Chamadas param a música | O Android não deixa tocar música por cima de uma chamada | Modo de avião ou Não incomodar durante a festa |
 | Telemóveis fracos podem fechar a app | Pouca memória: o Android fecha apps para a libertar | Menos músicas carregadas ao mesmo tempo; reportar com o ecrã de erros |
+| O primeiro arrasto depois de abrir a app não vibra no centro | O browser só deixa uma página vibrar depois do primeiro toque completo (dedo levantado) | Nenhuma no código; a partir do primeiro toque (PLAY, LOAD ou outro) vibra sempre |
 | Funciona offline só depois de aberta uma vez com internet | A app guarda-se no aparelho na primeira visita | Instalar em casa, antes da festa |
 | Projeto de uma pessoa, sem prazos | Feito e mantido por um autor, nos tempos livres | Reportar pelo GitHub; as correções chegam quando houver tempo |
 

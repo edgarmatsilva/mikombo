@@ -18,7 +18,7 @@ Secções do `PRODUTO.md`: 1 frase · 2 porque existe · 3 para quem · 4 princ�
 
 | Ficheiro | O que é |
 |---|---|
-| `index.html` | Estrutura da página (v21). Ainda tem no topo o cabeçalho que o claude.ai acrescentou (sai no pedido 5 da fase 2). |
+| `index.html` | Estrutura da página (v21). |
 | `style.css`, `audio.js`, `controls.js`, `app.js` | Aspeto; som (decks, grafo, silêncio, nível); controlos (desenho, faders, knobs, barra, nudge); ligação de tudo, robustez e demos. Scripts clássicos, carregados por esta ordem, partilham os nomes de topo (não módulos, para correr de uma cópia local). |
 | `strings.js`, `library.js`, `sw.js`, `manifest.webmanifest` | Fases 8, 5 e 4. |
 | `icons/`, `brand/` | Ícones da app e logótipo (uso em `brand/README.md`). |
