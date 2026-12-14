@@ -1,0 +1,227 @@
+/* Layout: one-screen DJ desk. Landscape: deck A left, deck B mirrored right. Portrait: A above B.
+   Play, cue and crossfader along the bottom edge for the thumbs. Deliberately single dark look. */
+:root {
+  --bg: #111214; --panel: #1a1c20; --track: #2a2d33; --line: #5b606a;
+  --raised: #22252a; --edge: #3a3e46; --fg: #f2f2f0; --muted: #a3a7ad;
+  --handle: #e9e9e6; --ink: #111214; --a: #5aa9ff; --b: #ff9f43; --warn: #ff5c5c;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --text: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --k: clamp(40px, 8.5vh, 72px);
+  --gap: clamp(8px, 2vh, 20px);
+  color-scheme: dark;
+}
+/* no pull-to-refresh, no overscroll bounce, no double-tap zoom: none of them should ever stop a mix */
+html, body { height: 100%; overscroll-behavior: none; touch-action: manipulation; }
+/* one place for messages from the phone (interruptions, battery); hidden when there is nothing to say */
+.notice {
+  position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
+  top: calc(env(safe-area-inset-top, 0px) + 8px); max-width: calc(100% - 32px); box-sizing: border-box;
+  padding: 8px 14px; border-radius: 8px; border: 2px solid var(--warn); background: var(--raised); color: var(--fg);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-align: center; pointer-events: none; white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .5);
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--text);
+  overflow-x: hidden; overflow-y: auto; -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+}
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.app {
+  min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gap);
+  padding-block: clamp(8px, 2vh, 24px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.decks { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 48px); }
+.deck { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; min-width: 0; }
+.a { --acc: var(--a); }
+.b { --acc: var(--b); }
+
+.head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mirror .head { flex-direction: row-reverse; }
+.badge {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+  background: var(--acc); color: var(--ink); font: 700 22px/1 var(--display);
+}
+.load {
+  flex: none; height: 48px; padding: 0 18px; border-radius: 10px; border: 2px solid var(--acc);
+  background: transparent; color: var(--acc); font-size: 14px; font-weight: 700; letter-spacing: .08em; cursor: pointer;
+}
+.load:active { background: var(--acc); color: var(--ink); }
+.meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mirror .meta { align-items: flex-end; text-align: right; }
+.title { font-size: clamp(14px, 2.2vh, 20px); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.artist { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+.prog { display: flex; flex-direction: column; gap: 6px; }
+.bar { position: relative; height: 24px; cursor: pointer; touch-action: none; border-radius: 12px; }
+.bar::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 8px; border-radius: 4px; background: var(--track); }
+.bar .fill { position: absolute; left: 0; top: 8px; height: 8px; width: 0; border-radius: 4px; background: var(--acc); }
+.bar .dot { position: absolute; top: 2px; left: 0; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--fg); }
+.bar.seeking .dot { box-shadow: 0 0 0 6px rgba(242, 242, 240, .18); }
+.times { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* End warning: last 30 s the remaining time and the bar turn red; last 15 s the time blinks slowly. */
+.prog.ending .fill { background: var(--warn); }
+.prog.ending .times span:last-child { color: var(--warn); font-weight: 700; }
+.prog.final .times span:last-child { animation: end-blink 1s steps(1) infinite; }
+@keyframes end-blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .prog.final .times span:last-child { animation: none; } }
+
+.panel {
+  flex: 1; min-height: 0; background: var(--panel); border-radius: 16px;
+  padding: clamp(10px, 2.5vh, 24px) clamp(14px, 2.5vw, 32px);
+  display: flex; justify-content: space-between; align-items: stretch; gap: 12px;
+}
+.mirror .panel { flex-direction: row-reverse; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; }
+.colhead { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lbl { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+.val { font-size: clamp(14px, 2vh, 18px); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.fader { position: relative; flex: 1; min-height: 70px; width: 60px; touch-action: none; cursor: ns-resize; }
+.rail { position: absolute; left: 0; right: 0; top: 14px; bottom: 14px; }
+.rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; border-radius: 4px; background: var(--track); }
+/* Centre marks stick out past the cap, so they stay visible around the finger; they turn white at the exact centre. */
+.rail .tick { position: absolute; top: 50%; background: var(--line); }
+.fader .rail .tick { left: -8px; right: -8px; height: 3px; margin-top: -1.5px; border-radius: 2px; }
+.centre .rail .tick { background: var(--fg); }
+.knob .notch { position: absolute; left: 50%; top: -15px; width: 4px; height: 10px; margin-left: -2px; border-radius: 2px; background: var(--line); pointer-events: none; }
+.knob.centre .notch { background: var(--fg); }
+.rail .fill { position: absolute; left: 50%; bottom: 0; width: 8px; margin-left: -4px; border-radius: 4px; background: var(--acc); }
+.rail .cap {
+  position: absolute; left: 2px; right: 2px; height: 28px; margin-top: -14px; border-radius: 6px;
+  background: var(--handle); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+}
+.rail .cap::after { content: ""; width: 60%; height: 2px; background: var(--ink); }
+
+.pbody { display: contents; }
+.nudge { display: flex; gap: 6px; }
+.nb {
+  width: 42px; height: 38px; border-radius: 8px; border: 2px solid var(--edge); background: var(--raised);
+  color: var(--fg); font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; touch-action: none;
+}
+.nb.held { border-color: var(--acc); color: var(--acc); }
+/* time readout that follows the finger while dragging a track bar; FINE when slowed down */
+.scrub { position: fixed; z-index: 30; pointer-events: none; padding: 6px 10px; border-radius: 8px; background: var(--raised); color: var(--fg);
+  border: 2px solid var(--line); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+.scrub.fine { border-color: var(--fg); }
+
+.eq { display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; gap: 8px; }
+.kw { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.knob {
+  position: relative; box-sizing: border-box; width: var(--k); height: var(--k); border-radius: 50%;
+  border: 2px solid var(--edge); background: var(--raised); cursor: grab; touch-action: none;
+}
+.knob .ring {
+  position: absolute; inset: -7px; border-radius: 50%; pointer-events: none;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+}
+.knob .ind { position: absolute; inset: 0; }
+.knob .ind::after { content: ""; position: absolute; left: 50%; top: 8%; width: 4px; height: 30%; margin-left: -2px; border-radius: 2px; background: var(--acc); }
+.kw.kill .knob { border-color: var(--acc); }
+.kw.kill .lbl { color: var(--acc); }
+
+.bottom {
+  display: grid; align-items: end; gap: clamp(8px, 2vw, 24px);
+  grid-template-columns: minmax(80px, 180px) minmax(64px, 110px) minmax(0, 1fr) minmax(64px, 110px) minmax(80px, 180px);
+  grid-template-areas: "pa ca xf cb pb";
+}
+#play-a { grid-area: pa; } #cue-a { grid-area: ca; } .xfw { grid-area: xf; } #cue-b { grid-area: cb; } #play-b { grid-area: pb; }
+.play, .cue {
+  height: clamp(48px, 9vh, 72px); border-radius: 14px; border: 2px solid var(--acc); background: transparent; color: var(--acc);
+  font-size: clamp(14px, 2.4vh, 20px); font-weight: 700; letter-spacing: .08em;
+  display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+}
+.play.on, .cue.on { background: var(--acc); color: var(--ink); }
+.cue.off { opacity: .55; }
+.play svg { width: 1em; height: 1em; }
+.xfw { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.pfl {
+  height: 32px; max-width: 100%; padding: 0 12px; border-radius: 8px; border: 2px solid var(--edge); background: transparent;
+  color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pfl.on { border-color: var(--fg); color: var(--fg); background: var(--raised); }
+.pfl.flash { border-color: var(--fg); color: var(--fg); animation: pfl-blink .55s ease-in-out 3; }
+@keyframes pfl-blink { 50% { background: var(--fg); color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .pfl.flash { animation: none; background: var(--raised); } }
+.xfrow { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 640px; }
+.xl { font: 700 20px/1 var(--display); }
+.xl.a { color: var(--a); }
+.xl.b { color: var(--b); }
+.xf { position: relative; flex: 1; min-width: 0; height: clamp(48px, 8vh, 64px); touch-action: none; cursor: ew-resize; }
+.xf .rail { top: 0; bottom: 0; left: 20px; right: 20px; }
+.xf .rail::before { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 10px; margin: -5px 0 0; }
+.xf .rail .tick { left: 50%; right: auto; top: -6px; bottom: -6px; width: 3px; height: auto; margin: 0 0 0 -1.5px; border-radius: 2px; }
+.xf .rail .cap { top: 0; bottom: 0; left: 50%; right: auto; width: 40px; height: auto; margin: 0 0 0 -20px; }
+.xf .rail .cap::after { width: 2px; height: 60%; }
+
+/* Phones (upright, or sideways with little height): knobs in a row, nudge beside the pitch fader,
+   times beside the bar. If the screen is still too short, the page scrolls instead of overlapping. */
+@media (orientation: portrait), (orientation: landscape) and (max-height: 540px) {
+  :root { --k: 44px; --gap: 8px; }
+  .app { padding-block: 8px; }
+  .badge { width: 32px; height: 32px; font-size: 18px; border-radius: 8px; }
+  .load { height: 40px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
+  .title { font-size: 15px; }
+  .artist { font-size: 12px; }
+  .prog { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
+  .times { display: contents; font-size: 12px; }
+  .bar { grid-column: 2; grid-row: 1; }
+  .times span:first-child { grid-column: 1; grid-row: 1; }
+  .times span:last-child { grid-column: 3; grid-row: 1; }
+  .panel { min-height: 150px; padding: 10px 12px; border-radius: 12px; gap: 8px; }
+  .colhead { gap: 2px; }
+  .lbl { font-size: 10.5px; letter-spacing: .05em; }
+  .val { font-size: 14px; }
+  .fader { width: 52px; min-height: 0; }
+  .pbody { display: flex; flex: 1; min-height: 90px; gap: 6px; align-items: stretch; }
+  .pbody .fader { flex: none; height: auto; }
+  .pbody .nudge { flex-direction: column-reverse; justify-content: center; }
+  .nb { width: 40px; height: 40px; font-size: 20px; }
+  .eq { flex-direction: row; flex: 1; min-width: 0; gap: 4px; }
+  .kw { min-width: 0; gap: 10px; }
+  .pfl { height: 28px; font-size: 11px; }
+  .play, .cue { height: 46px; font-size: 15px; }
+  .xf { height: 44px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .mirror .pbody { flex-direction: row-reverse; }
+}
+/* Upright: A above B, both read the same way, mixer rows at the bottom */
+@media (orientation: portrait) {
+  .decks { grid-template-columns: 1fr; gap: 10px; }
+  .mirror .head { flex-direction: row; }
+  .mirror .meta { align-items: flex-start; text-align: left; }
+  .mirror .panel { flex-direction: row; }
+  .panel { min-height: 170px; }
+  .bottom {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "pa ca cb pb" "xf xf xf xf";
+    gap: 8px;
+  }
+  .play, .cue { height: 50px; }
+  .xf { height: 50px; }
+}
+/* Tablet held upright: same stacked layout as a phone, at full size */
+@media (orientation: portrait) and (min-width: 700px) {
+  :root { --k: 64px; --gap: 14px; }
+  .app { padding-block: 16px; }
+  .badge { width: 40px; height: 40px; font-size: 22px; border-radius: 10px; }
+  .load { height: 48px; padding: 0 18px; font-size: 14px; border-radius: 10px; }
+  .title { font-size: 19px; }
+  .artist { font-size: 14px; }
+  .times { font-size: 14px; }
+  .panel { min-height: 260px; padding: 16px 24px; border-radius: 16px; }
+  .lbl { font-size: 12px; }
+  .val { font-size: 17px; }
+  .fader { width: 60px; }
+  .nb { width: 48px; height: 48px; font-size: 22px; }
+  .pfl { height: 36px; font-size: 13px; }
+  .play, .cue { height: 64px; font-size: 18px; }
+  .xf { height: 60px; }
+}
