@@ -1,0 +1,10 @@
+// Cloudflare Workers: static files only, no Worker script.
+// The app is served from the repository root; .assetsignore keeps docs, tests and sources out.
+{
+  "name": "mikombo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [{ "pattern": "mix.mikombo.app", "custom_domain": true }]
+}

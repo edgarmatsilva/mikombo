@@ -1,0 +1,12 @@
+# Files in the repository that are not part of the app (see CLAUDE.md).
+.git
+.github
+.assetsignore
+.gitignore
+wrangler.jsonc
+*.md
+docs
+brand
+tests
+node_modules
+.wrangler

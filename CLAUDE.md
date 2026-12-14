@@ -24,6 +24,7 @@ Secções do `PRODUTO.md`: 1 frase · 2 porque existe · 3 para quem · 4 princ�
 | `icons/`, `brand/` | Ícones da app e logótipo (uso em `brand/README.md`). |
 | `README.md`, `LICENSE` | Apresentação (inglês) e GPL-3.0 (o README diz "or later"). |
 | `PRODUTO.md`, `FASES.md`, `DECISOES.md` | Produto, fases, decisões. |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare Workers: configuração e ficheiros que ficam fora do site (documentos, testes, `brand/`). |
 
 ## Regras invioláveis
 

@@ -15,8 +15,8 @@ Do protótipo atual ("Mesa Simples", no claude.ai) até à app instalável no en
 **Ronda de passagem (14/12/2026):** o passo 1 já está feito (falta só o README); o teste de 21/11 não estava guardado e é refeito (Playwright, só no GitHub Actions); os ficheiros de áudio do teste são gerados pelo próprio teste ou CC0, nunca música com direitos; o Google Fonts fica até à fase 4; o `strings.js` fica para a fase 8; Pages ou Workers decide-se antes de ligar o alojamento. Ver `DECISOES.md`.
 
 **Plano confirmado (14/12/2026), um pedido (pull request) por passo, cada um só depois do "Merge" do anterior:**
-1. Documentação: `CLAUDE.md`, regra dos passos, README, reorganização para gastar pouco contexto. *(em curso)*
-2. DECISÃO Cloudflare Pages ou Workers; depois ligar o repositório e `mix.mikombo.app`.
+1. Documentação: `CLAUDE.md`, regra dos passos, README, reorganização para gastar pouco contexto. *(feito, 14/12)*
+2. ~~DECISÃO Cloudflare Pages ou Workers~~ (decidido: Workers, 14/12); `wrangler.jsonc` e `.assetsignore`; ligar o repositório com builds de pré-visualização e `mix.mikombo.app`. *(em curso)*
 3. Teste automático no GitHub Actions, que compara tudo com a v21, e regra que bloqueia o "Merge" enquanto falha.
 4. Separar o protótipo em `index.html`, `style.css`, `audio.js`, `app.js` (até ~400 linhas cada), sem mudar nada.
 5. Tirar o cabeçalho que o claude.ai acrescentou ao `index.html`, num pedido à parte.
@@ -28,7 +28,7 @@ Do protótipo atual ("Mesa Simples", no claude.ai) até à app instalável no en
 2. Pôr lá: o protótipo atual (a versão 21 publicada no claude.ai, de 21/11/2026, com a limpeza do código; não a cópia `mikombo-prototipo.html` anterior), renomeado `index.html`, `PRODUTO.md`, `FASES.md`, e um `CLAUDE.md` curto (menos de ~80 linhas) com as regras invioláveis, o mapa dos ficheiros, a fase atual e o que ler em cada conversa. A lista de regras que aqui estava passou para o próprio `CLAUDE.md`.
 3. **Teste automático:** o teste de comparação usado na limpeza de 21/11 passa a ficar no repositório e a correr no GitHub em cada pedido (pitch, volume, knobs, crossfader, teclado, CUE sem split, split, PLAY, barra em modo fino, ficheiros reais para o volume e o silêncio; 5 tamanhos de ecrã). Os ficheiros de áudio são gerados pelo próprio teste (tons e silêncios sintetizados) ou CC0, nunca música com direitos.
 4. Separar o protótipo em ficheiros (HTML, CSS, JS), sem mudar o comportamento. O teste automático confirma que nada mudou.
-5. Decidir entre Cloudflare Pages e Workers (DECISÃO A/B) e ligar o repositório: cada pedido ganha um endereço de teste; o "Merge" publica a versão oficial.
+5. Decidir entre Cloudflare Pages e Workers (decidido: Workers) e ligar o repositório: cada pedido ganha um endereço de teste; o "Merge" publica a versão oficial.
 6. **Registo de erros (antecipado da fase 7):** a app guarda no aparelho os últimos erros (com hora, aparelho e browser) e mostra-os num ecrã simples, aberto a partir do aviso de erro, com um botão para copiar o texto e colá-lo na conversa. Sem nenhum envio pela rede.
 7. Testar a app no novo endereço, no CMF e no tablet.
 
@@ -55,7 +55,7 @@ PARA O EDGAR
 
 ## Estado atual
 
-- **Fase 2 (14/12):** em curso. Plano confirmado; pedido 1 (documentação) aberto.
+- **Fase 2 (14/12):** em curso. Pedido 1 (documentação) feito; Workers decidido; pedido 2 (alojamento) aberto.
 - **Domínio (14/12):** mikombo.app comprado no Cloudflare. Fase 2 desbloqueada.
 - **Método (13/12):** o do Fokard em versão leve (ver "Como se trabalha"), a montar na fase 2.
 - **Fase 0:** quase fechada. Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. Falta: tablet nas duas orientações, sessão de 1 hora, chamada com Não incomodar.
@@ -68,7 +68,7 @@ PARA O EDGAR
 
 ```
 PRÓXIMO PASSO
-- Fase 2: pedido 1 (documentação), depois DECISÃO Pages ou Workers e ligação a mix.mikombo.app.
+- Fase 2: pedido 2 (Cloudflare Workers em mix.mikombo.app), depois pedido 3 (teste automático).
 - Em paralelo: fechar a fase 0 (tablet, sessão de 1 hora, chamada com Não incomodar).
 ```
 
@@ -85,7 +85,7 @@ O método do Fokard em versão leve (decidido a 13/12/2026): fica o que lá func
 3. **O Edgar** decide.
 4. **O Claude** faz uma só alteração, pequena e testável, num pedido (pull request) com mensagem clara.
 5. **O teste automático** corre no GitHub (menos de 1 min, browser simulado): mexe em todos os controlos em vários tamanhos de ecrã e carrega ficheiros reais. Se algo partir, o pedido fica parado e o Claude corrige antes de te pedir alguma coisa.
-6. **O Cloudflare** (Pages ou Workers, decisão da fase 2) cria um endereço de teste só para esse pedido. A versão oficial não muda.
+6. **O Cloudflare Workers** cria um endereço de teste só para esse pedido e comenta-o no pedido. A versão oficial não muda.
 7. **O Edgar** abre o endereço de teste no telemóvel ou no tablet e experimenta.
 8. **Se estiver bom,** o Edgar carrega em "Merge" no GitHub e a versão oficial é publicada em 1-2 minutos. Se não, diz o que falhou e volta-se ao passo 4.
 
@@ -104,7 +104,7 @@ Estão no `CLAUDE.md` (lido em cada conversa).
 |---|---|
 | Escrever código | Claude Code (sessão na cloud ligada ao repositório, como no Fokard) |
 | Código | GitHub (conta `edgarmatsilva`) |
-| Alojamento da app | Cloudflare Pages (gratuito) |
+| Alojamento da app | Cloudflare Workers, ficheiros estáticos (gratuito) |
 | Site | Carrd (conta Pro Plus) |
 | Testes | CMF Phone 2 Pro, tablet Lenovo, ThinkPad (Firefox) |
 | Diagnóstico (opcional) | `sudo apt install adb` no ThinkPad, e depuração remota do Firefox para Android (about:debugging) |
@@ -117,7 +117,7 @@ Estão no `CLAUDE.md` (lido em cada conversa).
 |---|---|---|---|
 | 0 | Validar o protótipo | 1-2 | Continuar? |
 | 1 | Nome novo, marca e domínio (fechada, arquivo) | 2-3 | Nome final e terminação do domínio |
-| 2 | Repositório e endereço | 2-3 | Pages ou Workers (domínio: decidido, comprado) |
+| 2 | Repositório e endereço | 2-3 | Workers (decidido); domínio comprado |
 | 3 | Logótipo (fechada, arquivo) | 2-4 | Escolha entre 3 direções |
 | 4 | App instalável (PWA) | 2-4 | - |
 | 5 | Sets e géneros (a pasta é a pen) | 3-5 | - |
@@ -327,7 +327,7 @@ PARA O EDGAR
 1. **Domínio:** já comprado (14/12/2026).
 2. **Endereços:**
    - `mikombo.app` → site no Carrd;
-   - `mix.mikombo.app` → app no Cloudflare Pages;
+   - `mix.mikombo.app` → app no Cloudflare Workers;
    - se a app estava em `mikombo.pages.dev`, reimportar as músicas no novo endereço.
 3. **DNS:** configurar no Cloudflare (o Claude guia registo a registo).
 4. **Texto do site em inglês**, com o tom definido: direto, humano, sem infantilidade. O Claude escreve, o Edgar revê.
