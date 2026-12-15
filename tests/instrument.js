@@ -2,6 +2,14 @@
 // (nodes created while the AudioContext is being built, their connections and the last value asked
 // of each parameter) and the media elements, so two versions of the app can be compared from outside.
 (() => {
+  // dates are frozen, so times written by the app (error log) are the same in every run;
+  // only new Date() and Date.now() change: timers, events and performance.now() are untouched
+  const RealDate = Date, FIXED = new RealDate('2026-12-15T21:30:00Z').getTime();
+  window.Date = class extends RealDate {
+    constructor(...a) { if (a.length) super(...a); else super(FIXED); }
+    static now() { return FIXED; }
+  };
+
   const graph = { nodes: [], edges: [] };
   const index = new Map();
   const last = new WeakMap();

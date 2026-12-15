@@ -108,7 +108,7 @@ Não existe uma mesa simples, livre, sem contas e ativa. O Mikombo preenche esse
 - Gesto "voltar" protegido: o primeiro fica retido com o aviso "SWIPE BACK AGAIN TO CLOSE"; só o segundo, logo a seguir, fecha a app.
 - Faixas longas (mais de ~15 min): modo de leitura progressiva, para não esgotar a memória.
 - Mensagens de erro claras, em linguagem simples ("This file can't play in this browser").
-- Registo interno de erros, que se copia e cola para diagnóstico.
+- Registo interno de erros, só no aparelho: erros da app, avisos do telemóvel e ficheiros que não tocam (últimos 50). Abre ao tocar no aviso "ERROR · TAP FOR DETAILS" (que nunca fica por cima de um controlo) ou pelo endereço com `#log`; COPY copia o texto com o aparelho e o browser, para colar na conversa.
 
 ---
 

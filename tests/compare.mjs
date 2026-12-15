@@ -3,6 +3,7 @@
 // in the page, in the audio graph or in the players.
 //   node tests/compare.mjs          reference vs working copy (what CI runs)
 //   node tests/compare.mjs --self   reference vs itself (checks the test is stable)
+//   node tests/compare.mjs --ref <commit>   another commit vs working copy (diagnosis only)
 import { chromium } from 'playwright';
 import { execSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
@@ -14,7 +15,7 @@ import { scenario } from './scenario.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const OUT = join(HERE, 'out');
-const ORIGIN = 'http://mikombo.test';
+const ORIGIN = 'https://mikombo.test'; // secure context, like the real address (clipboard, wake lock)
 const VIEWPORTS = {
   'phone portrait': { width: 412, height: 915 },
   'phone landscape': { width: 915, height: 412 },
@@ -26,14 +27,19 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
 function referenceDir() {
-  const ref = readFileSync(join(HERE, 'REFERENCE'), 'utf8').trim().split(/\s/)[0];
+  // --ref <commit> compares against another commit (for diagnosis only; CI always uses tests/REFERENCE)
+  const i = process.argv.indexOf('--ref');
+  const ref = i > 0 ? process.argv[i + 1] : readFileSync(join(HERE, 'REFERENCE'), 'utf8').trim().split(/\s/)[0];
   const dir = mkdtempSync(join(tmpdir(), 'mikombo-ref-'));
   execSync(`git archive ${ref} | tar -x -C "${dir}"`, { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
   return { dir, ref };
 }
 
 async function run(browser, dir, viewport) {
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  // fixed time zone (dates are frozen in instrument.js), so logged times match between runs;
+  // clipboard allowed, so COPY on the error log can be checked. Not Playwright's clock: it makes drags unrepeatable.
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, timezoneId: 'Europe/Lisbon',
+    permissions: ['clipboard-read', 'clipboard-write'] });
   // serve the version from disk at a fixed address; nothing else is reachable (no fonts, no network)
   await context.route('**/*', (route) => {
     const url = new URL(route.request().url());
@@ -50,16 +56,25 @@ async function run(browser, dir, viewport) {
   const shots = [];
   await scenario(page, async (name, opt = {}) => {
     const o = { times: true, media: true, audio: true, ...opt };
+    // the whole body, one entry per top-level element, so a new or missing element shows by name
     const dom = await page.evaluate((times) => {
-      const parts = ['main', '#notice', '#scrub'].map((s) => document.querySelector(s).cloneNode(true));
-      if (!times) parts.forEach((p) => p.querySelectorAll('.prog').forEach((e) => e.remove()));
-      return parts.map((p) => p.outerHTML).join('\n');
+      const parts = {};
+      for (const el of document.body.children) {
+        const src = el.getAttribute('src') || el.getAttribute('href');
+        let key = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (src ? '[' + src.split('?')[0] + ']' : '');
+        while (key in parts) key += '+';
+        const c = el.cloneNode(true);
+        if (!times) c.querySelectorAll('.prog').forEach((e) => e.remove());
+        parts[key] = c.outerHTML;
+      }
+      return parts;
     }, o.times);
     const state = {
       dom,
       audio: o.audio ? await page.evaluate(() => window.__mikombo.audio()) : 'not compared',
       media: o.media ? await page.evaluate((t) => window.__mikombo.media(t), o.times) : 'not compared',
-      errors: [...errors]
+      errors: [...errors],
+      extra: o.extra === undefined ? null : o.extra
     };
     const mask = o.times ? [] : [page.locator('.prog')];
     // what is on screen only: a full-page capture resizes the window and shifts layouts that use vh;
@@ -113,7 +128,13 @@ for (const { vname, A, B } of results) {
   if (A.length !== B.length) problems.push(`checkpoints: ${A.length} vs ${B.length}`);
   for (let i = 0; i < Math.min(A.length, B.length); i++) {
     const a = A[i], b = B[i], found = [];
-    for (const k of ['dom', 'audio', 'media', 'errors']) {
+    for (const key of new Set([...Object.keys(a.state.dom), ...Object.keys(b.state.dom)])) {
+      const da = a.state.dom[key], db = b.state.dom[key];
+      if (da === undefined) found.push(`dom: ${key} only in the candidate`);
+      else if (db === undefined) found.push(`dom: ${key} only in the reference`);
+      else if (da !== db) found.push(`dom: ${key} differs\n      ${firstDiff(da, db)}`);
+    }
+    for (const k of ['audio', 'media', 'errors', 'extra']) {
       const sa = JSON.stringify(a.state[k], null, 1), sb = JSON.stringify(b.state[k], null, 1);
       if (sa !== sb) found.push(`${k} differs\n      ${firstDiff(sa, sb)}`);
     }
