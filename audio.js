@@ -56,7 +56,7 @@ const notice = (() => {
     if (last) el.textContent = last;
   };
   return {
-    show: (key, text) => { active.delete(key); active.set(key, text); render(); },
+    show: (key, text) => { active.delete(key); active.set(key, text); render(); errorLog.add('notice', text); },
     clear: (key) => { if (active.delete(key)) render(); }
   };
 })();

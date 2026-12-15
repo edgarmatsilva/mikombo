@@ -92,7 +92,15 @@
 </main>
 <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
 <div class="scrub" id="scrub" aria-hidden="true" hidden></div>
+<button class="notice tap" id="log-note" type="button" hidden>ERROR · TAP FOR DETAILS</button>
+<section class="logview" id="log" role="dialog" aria-label="Error log" hidden>
+  <h2>Error log</h2>
+  <p>Kept on this device only. Copy it and paste it into the conversation about the problem.</p>
+  <pre id="log-text"></pre>
+  <div class="logbtns"><button type="button" id="log-copy">COPY</button><button type="button" id="log-close">CLOSE</button></div>
+</section>
 
+<script src="log.js"></script>
 <script src="audio.js"></script>
 <script src="controls.js"></script>
 <script src="app.js"></script>

@@ -93,6 +93,7 @@ decks.forEach((d) => {
     if (parts.length > 1) { u.artist.textContent = parts[0].trim(); u.title.textContent = parts.slice(1).join(' - ').trim(); }
     else { u.title.textContent = base; u.artist.textContent = 'Unknown artist'; }
     d.fileName = f.name;
+    d.fileInfo = f.name + ' (' + (f.type || 'unknown type') + ', ' + Math.round(f.size / 1024) + ' KB)';
     // jump over leading silence once it is found; only while still inside that silence
     // then measure loudness and set the hidden level trim
     d.startAt = 0;
@@ -120,6 +121,7 @@ decks.forEach((d) => {
     if (!d.el.src) return;
     u.title.textContent = 'This file can\'t play in this browser';
     u.artist.textContent = d.fileName || 'Try another format (MP3, M4A, OGG)';
+    errorLog.add('file', 'Deck ' + d.id.toUpperCase() + " can't play " + (d.fileInfo || 'the file'));
   });
 
   // play / pause

@@ -63,6 +63,13 @@ async function load(page, id, file) {
 }
 const waitText = (page, sel, re) => page.waitForFunction(([s, r]) => new RegExp(r).test(document.querySelector(s).textContent), [sel, re.source]);
 
+let clipboardQueue = Promise.resolve();
+function clipboardTurn(task) {
+  const turn = clipboardQueue.then(task);
+  clipboardQueue = turn.catch(() => {});
+  return turn;
+}
+
 export async function scenario(page, snap) {
   await waitText(page, '#title-a', /Demo beat/);
   await waitText(page, '#title-b', /Demo beat/);
@@ -146,4 +153,36 @@ export async function scenario(page, snap) {
   await page.click('#play-a');
   await page.waitForTimeout(200);
   await snap('PLAY A again: paused', { times: false });
+
+  // ---------- error log (added 15/12/2026, request 6 of phase 2) ----------
+  // The error comes from the test, from outside the app; the app has no trigger of its own.
+  // Steps stay tolerant of a version without the log, so the reference can still run them.
+  await page.evaluate(() => setTimeout(() => { throw new Error('Test error from outside the app'); }));
+  await page.waitForTimeout(200);
+  const covered = await page.evaluate(() => {
+    const n = document.getElementById('log-note');
+    if (!n || n.hidden) return 'no tappable notice';
+    const r = n.getBoundingClientRect();
+    const under = [...document.querySelectorAll('main button, main [role=slider]')].filter((c) => {
+      const b = c.getBoundingClientRect();
+      return b.width && !(b.right <= r.left || b.left >= r.right || b.bottom <= r.top || b.top >= r.bottom);
+    }).map((c) => c.id);
+    return under.length ? 'COVERS CONTROLS: ' + under.join(', ') : 'covers no control';
+  });
+  if (covered.startsWith('COVERS')) throw new Error('The tappable error notice ' + covered);
+  await snap('error from outside: tappable notice, clear of the controls', { times: false, extra: covered });
+  if (await page.isVisible('#log-note')) await page.click('#log-note');
+  await snap('notice tapped: error log open', { times: false });
+  // The 5 sizes and both versions run at once but share one system clipboard: COPY and reading it take turns.
+  const copied = await clipboardTurn(async () => {
+    if (await page.isVisible('#log-copy')) await page.click('#log-copy');
+    await page.waitForTimeout(100);
+    return page.evaluate(() => navigator.clipboard.readText().catch(() => 'nothing'));
+  });
+  await snap('COPY: the log is on the clipboard', { times: false, extra: copied });
+  if (await page.isVisible('#log-close')) await page.click('#log-close');
+  await snap('CLOSE: back to the desk', { times: false });
+  await page.evaluate(() => { location.hash = '#log'; });
+  await page.waitForTimeout(100);
+  await snap('address with #log: error log open', { times: false });
 }
