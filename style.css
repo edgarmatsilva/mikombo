@@ -10,6 +10,12 @@
   --gap: clamp(8px, 2vh, 20px);
   color-scheme: dark;
 }
+/* page basics: keep the desk clear of notches and the gesture bar, no default margins, 14 px text,
+   and the hidden attribute always hides (the notice and the scrub tip rely on it) */
+:root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; padding: 0; font-size: 14px; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
 /* no pull-to-refresh, no overscroll bounce, no double-tap zoom: none of them should ever stop a mix */
 html, body { height: 100%; overscroll-behavior: none; touch-action: manipulation; }
 /* one place for messages from the phone (interruptions, battery); hidden when there is nothing to say */

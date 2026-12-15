@@ -18,8 +18,8 @@ Do protótipo atual ("Mesa Simples", no claude.ai) até à app instalável no en
 1. Documentação: `CLAUDE.md`, regra dos passos, README, reorganização para gastar pouco contexto. *(feito, 14/12)*
 2. ~~DECISÃO Cloudflare Pages ou Workers~~ (decidido: Workers, 14/12); `wrangler.jsonc` e `.assetsignore`; ligar o repositório com builds de pré-visualização e `mix.mikombo.app`. *(feito, 14/12)*
 3. Teste automático no GitHub Actions, que compara tudo com a v21, e regra que bloqueia o "Merge" enquanto falha. *(feito, 14/12)*
-4. Separar o protótipo em `index.html`, `style.css`, `audio.js`, `controls.js`, `app.js` (até ~400 linhas cada), sem mudar nada. *(em curso)*
-5. Tirar o cabeçalho que o claude.ai acrescentou ao `index.html`, num pedido à parte.
+4. Separar o protótipo em `index.html`, `style.css`, `audio.js`, `controls.js`, `app.js` (até ~400 linhas cada), sem mudar nada. *(feito, 14/12)*
+5. Tirar o cabeçalho que o claude.ai acrescentou ao `index.html`, num pedido à parte. *(em curso)*
 6. Registo de erros.
 7. Teste no CMF e no tablet, em `mix.mikombo.app`.
 
@@ -55,7 +55,7 @@ PARA O EDGAR
 
 ## Estado atual
 
-- **Fase 2 (14/12):** em curso. Pedidos 1 (documentação) e 2 (Cloudflare Workers, app em mix.mikombo.app) feitos; pedido 3 (teste automático, com regra no GitHub) feito; pedido 4 (separar em ficheiros) aberto.
+- **Fase 2 (14/12):** em curso. Pedidos 1 (documentação) e 2 (Cloudflare Workers, app em mix.mikombo.app) feitos; pedido 3 (teste automático, com regra no GitHub) feito; pedido 4 (separar em ficheiros) feito; pedido 5 (tirar o cabeçalho do claude.ai) aberto.
 - **Domínio (14/12):** mikombo.app comprado no Cloudflare. Fase 2 desbloqueada.
 - **Método (13/12):** o do Fokard em versão leve (ver "Como se trabalha"), a montar na fase 2.
 - **Fase 0:** quase fechada. Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. Falta: tablet nas duas orientações, sessão de 1 hora, chamada com Não incomodar.
@@ -68,7 +68,7 @@ PARA O EDGAR
 
 ```
 PRÓXIMO PASSO
-- Fase 2: pedido 4 (separar em ficheiros), depois pedido 5 (tirar o cabeçalho do claude.ai).
+- Fase 2: pedido 5 (tirar o cabeçalho do claude.ai), depois pedido 6 (registo de erros).
 - Em paralelo: fechar a fase 0 (tablet, sessão de 1 hora, chamada com Não incomodar).
 ```
 
