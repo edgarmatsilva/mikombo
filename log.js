@@ -23,11 +23,22 @@ const errorLog = (() => {
     if (!view.hidden) render();
   }
 
+  // Chrome and its relatives hide the phone in the user agent ("Android 10; K" on every phone);
+  // they give the real model and Android version when asked. Firefox and iPhone keep the user agent only.
+  let device = null;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion', 'fullVersionList']).then((v) => {
+      const brands = (v.fullVersionList || []).filter((b) => !/not.?a.?brand/i.test(b.brand)).map((b) => b.brand + ' ' + b.version);
+      device = { model: v.model || 'unknown model', os: (v.platform + ' ' + (v.platformVersion || '').split('.')[0]).trim(), brands: brands.join(', ') };
+    }).catch(() => {});
+  }
+
   function report() {
     const standalone = window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
     const head = [
       'Mikombo error log · ' + location.host + (standalone ? ' · installed' : ' · in the browser'),
-      'Device and browser: ' + navigator.userAgent,
+      ...(device ? ['Device: ' + device.model + ' · ' + device.os, 'Browser: ' + device.brands] : []),
+      'User agent: ' + navigator.userAgent,
       'Screen: ' + innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1),
       ''
     ];
