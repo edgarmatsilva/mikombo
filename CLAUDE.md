@@ -2,7 +2,7 @@
 
 Mesa de mistura para DJ, mínima, que corre no browser (PWA de ficheiros estáticos). Código e textos da app em inglês; documentação em português.
 
-**Fase atual: 2 - Repositório e endereço.** Plano e estado na secção "Fase atual", no topo do `FASES.md`.
+**Fase atual: 4 - App instalável (PWA).** Começa pela ronda de passagem. Plano e estado na secção "Fase atual", no topo do `FASES.md`.
 
 ## O que ler (pouco contexto)
 
@@ -10,7 +10,7 @@ Mesa de mistura para DJ, mínima, que corre no browser (PWA de ficheiros estáti
 2. `FASES.md`: só a secção "Fase atual". O resto só na ronda de passagem ou se a tarefa o pedir.
 3. `PRODUTO.md`: só a secção que a tarefa pede (mapa abaixo).
 4. `DECISOES.md`: procurar o tema antes de propor algo; não ler inteiro.
-5. `docs/arquivo/`: fases fechadas; só com motivo.
+5. `docs/arquivo/`: fases fechadas (0 a 3); só com motivo.
 
 Secções do `PRODUTO.md`: 1 frase · 2 porque existe · 3 para quem · 4 princípios e critério · 5 funcionalidades (5.1 controlos, 5.2 invisíveis, 5.3 biblioteca, 5.4 robustez) · 6 o que não faz · 7 interface (7.1 layout, 7.2 cores e letras, 7.3 língua) · 8 técnica (8.1 compatibilidade, 8.2 pré-escuta) · 9 marca · 10 endereços · 11 site (11.1 limites) · 12 divulgação · 14 questões em aberto.
 
@@ -18,7 +18,7 @@ Secções do `PRODUTO.md`: 1 frase · 2 porque existe · 3 para quem · 4 princ�
 
 | Ficheiro | O que é |
 |---|---|
-| `index.html` | Estrutura da página (v21). |
+| `index.html` | Estrutura da página (do protótipo v21). |
 | `log.js`, `style.css`, `audio.js`, `controls.js`, `app.js` | Registo de erros (só no aparelho; abre pelo aviso ou por `#log`); aspeto; som (decks, grafo, silêncio, nível); controlos (desenho, faders, knobs, barra, nudge); ligação de tudo, robustez e demos. Scripts clássicos, carregados por esta ordem, partilham os nomes de topo (não módulos, para correr de uma cópia local). |
 | `strings.js`, `library.js`, `sw.js`, `manifest.webmanifest` | Fases 8, 5 e 4. |
 | `icons/`, `brand/` | Ícones da app e logótipo (uso em `brand/README.md`). |

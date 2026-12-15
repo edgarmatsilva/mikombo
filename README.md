@@ -2,7 +2,7 @@
 
 Two decks and a crossfader. A minimal DJ mixer that runs in the browser of your phone, tablet or computer.
 
-Work in progress. The app will live at https://mix.mikombo.app.
+Work in progress. Open it at https://mix.mikombo.app.
 
 ## License
 

@@ -1,75 +1,69 @@
 # Mikombo - Fases de desenvolvimento
 
-Versão 1.6 · 14 de dezembro de 2026 · Edgar
+Versão 1.7 · 15 de dezembro de 2026 · Edgar
 
 > **Nome:** Mikombo (decidido a 11/11/2026).
 
 Do protótipo atual ("Mesa Simples", no claude.ai) até à app instalável no endereço próprio e ao site no Carrd.
 
-**Como ler:** em cada conversa, só a secção "Fase atual" (logo abaixo). O resto só na ronda de passagem ou quando for preciso. Fases fechadas (1 e 3) em `docs/arquivo/fases-fechadas.md`; decisões em `DECISOES.md`.
+**Como ler:** em cada conversa, só a secção "Fase atual" (logo abaixo). O resto só na ronda de passagem ou quando for preciso. Fases fechadas (0 a 3) em `docs/arquivo/fases-fechadas.md`; decisões em `DECISOES.md`.
 
 ---
 
-## Fase atual: Fase 2 - Repositório e endereço
+## Fase atual: Fase 4 - App instalável (PWA)
 
-**Ronda de passagem (14/12/2026):** o passo 1 já está feito (falta só o README); o teste de 21/11 não estava guardado e é refeito (Playwright, só no GitHub Actions); os ficheiros de áudio do teste são gerados pelo próprio teste ou CC0, nunca música com direitos; o Google Fonts fica até à fase 4; o `strings.js` fica para a fase 8; Pages ou Workers decide-se antes de ligar o alojamento. Ver `DECISOES.md`.
+**Ronda de passagem (por fazer).** Primeiro ponto, antes de qualquer código: os testes em aparelho que ficaram abertos das fases 0 e 2 (decisão de 15/12/2026), em `mix.mikombo.app`:
+1. Tablet Lenovo, na horizontal e na vertical: transição completa, rodar a meio da música, bloquear e voltar; `#log` para anotar o modelo exato e a versão do Android (a linha "Device:").
+2. Sessão de 1 hora no CMF: estabilidade, aquecimento, bateria.
+3. Chamada com Não incomodar ligado, a meio de uma música.
+O resultado entra nesta secção e em `DECISOES.md`; o que falhar pode mudar o plano da fase.
 
-**Plano confirmado (14/12/2026), um pedido (pull request) por passo, cada um só depois do "Merge" do anterior:**
-1. Documentação: `CLAUDE.md`, regra dos passos, README, reorganização para gastar pouco contexto. *(feito, 14/12)*
-2. ~~DECISÃO Cloudflare Pages ou Workers~~ (decidido: Workers, 14/12); `wrangler.jsonc` e `.assetsignore`; ligar o repositório com builds de pré-visualização e `mix.mikombo.app`. *(feito, 14/12)*
-3. Teste automático no GitHub Actions, que compara tudo com a v21, e regra que bloqueia o "Merge" enquanto falha. *(feito, 14/12)*
-4. Separar o protótipo em `index.html`, `style.css`, `audio.js`, `controls.js`, `app.js` (até ~400 linhas cada), sem mudar nada. *(feito, 14/12)*
-5. Tirar o cabeçalho que o claude.ai acrescentou ao `index.html`, num pedido à parte. *(feito, 15/12)*
-6. Registo de erros: aviso que se toca (sem tapar controlos) e endereço `#log`; ecrã com COPY e CLOSE; só no aparelho. *(feito)*
-7. Teste no CMF e no tablet, em `mix.mikombo.app`.
+**Referência (14/12/2026):** o Vibes (MIT) tem service worker e manifesto para funcionar offline; ver como resolveu antes de escrever o do Mikombo. Código aproveitado fica com a nota em `THIRD-PARTY.md`.
 
-**Conteúdo (plano original)**
-1. *(Feito a 14/12/2026: repositório criado com `LICENSE`; o README entra no pedido 1.)* Criar o repositório público `edgarmatsilva/mikombo`, com licença GPL-3.0 (confirmada a 13/12/2026): escolher "GNU General Public License v3.0" na lista do GitHub ao criar o repositório (cria o ficheiro `LICENSE`). O README diz: "Copyright (C) 2026 Edgar Silva. Licensed under GPL-3.0-or-later. The Mikombo name and logo are not covered by the code license." 
-2. Pôr lá: o protótipo atual (a versão 21 publicada no claude.ai, de 21/11/2026, com a limpeza do código; não a cópia `mikombo-prototipo.html` anterior), renomeado `index.html`, `PRODUTO.md`, `FASES.md`, e um `CLAUDE.md` curto (menos de ~80 linhas) com as regras invioláveis, o mapa dos ficheiros, a fase atual e o que ler em cada conversa. A lista de regras que aqui estava passou para o próprio `CLAUDE.md`.
-3. **Teste automático:** o teste de comparação usado na limpeza de 21/11 passa a ficar no repositório e a correr no GitHub em cada pedido (pitch, volume, knobs, crossfader, teclado, CUE sem split, split, PLAY, barra em modo fino, ficheiros reais para o volume e o silêncio; 5 tamanhos de ecrã). Os ficheiros de áudio são gerados pelo próprio teste (tons e silêncios sintetizados) ou CC0, nunca música com direitos.
-4. Separar o protótipo em ficheiros (HTML, CSS, JS), sem mudar o comportamento. O teste automático confirma que nada mudou.
-5. Decidir entre Cloudflare Pages e Workers (decidido: Workers) e ligar o repositório: cada pedido ganha um endereço de teste; o "Merge" publica a versão oficial.
-6. **Registo de erros (antecipado da fase 7):** a app guarda no aparelho os últimos erros (com hora, aparelho e browser) e mostra-os num ecrã simples, aberto a partir do aviso de erro, com um botão para copiar o texto e colá-lo na conversa. Sem nenhum envio pela rede.
-7. Testar a app no novo endereço, no CMF e no tablet.
+**Conteúdo**
+1. **Manifesto:** nome, ícones da fase 3, cor de fundo `#111214`, ecrã inteiro, orientação livre.
+2. **Service worker:** guarda os ficheiros da app para funcionar offline; atualiza-se quando há versão nova (com aviso discreto "Nova versão. Recarregar?", para nunca recarregar a meio de uma mistura).
+3. **Instalação:** testar "Instalar" / "Adicionar ao ecrã inicial" no CMF e no tablet.
+   - **Botão INSTALL na app**, só enquanto a app corre no browser (desaparece de vez depois de instalada; não é um controlo da mesa).
+     - **Chrome e derivados** (Ecosia, Edge, Brave, Samsung Internet): a app guarda o evento `beforeinstallprompt` e, ao tocar em INSTALL, abre a janela de instalação do sistema (toque + confirmar "Instalar"). Exige endereço próprio com HTTPS e manifesto.
+     - **Se o utilizador recusou** e o Chrome ainda não deixa pedir de novo: o botão mostra o caminho pelo menu (⋮ › Install app), nunca fica sem resposta.
+     - **Firefox Android e iPhone/iPad:** os browsers não permitem que a página peça a instalação; o botão mostra 2 linhas com o caminho (Firefox: ⋮ › Add to Home screen; iPhone: Share › Add to Home Screen).
+     - Se a app já estiver instalada, o botão não aparece.
+   - **No site:** segundo botão no topo, "INSTALL · NO APP STORE", ao lado de OPEN THE MIXER, que abre o item HOW TO INSTALL (primeiro "tap INSTALL at the top", depois os caminhos pelo menu para Chrome, Firefox e iPhone; instalar em casa, com internet, antes da festa).
+4. **Ecrã inteiro:**
+   - **Android:** manifesto com `"display": "fullscreen"` (e `"display_override"` com `"standalone"` como alternativa). Esconde a barra de notificações e a de navegação; aparecem ao deslizar da borda e voltam a esconder-se. Confirmar no Chrome/Ecosia e no Firefox.
+   - **iPhone/iPad:** o iOS não aceita ecrã inteiro em apps web. Usar `apple-mobile-web-app-capable` e a barra de estado `black-translucent`, com a app a desenhar-se por baixo (respeitando as margens seguras), para a barra se fundir com o fundo escuro. Na horizontal, o iOS esconde-a sozinho.
+   - Confirmar que o modo horizontal no telemóvel ganha o espaço que faltava.
+   - **Proteção contra o gesto "voltar" (Android):** na app instalada, o gesto de voltar a partir da borda fecha a app. O Mikombo regista um passo no histórico ao abrir; o primeiro "voltar" é apanhado e mostra no sítio dos avisos "SWIPE BACK AGAIN TO CLOSE" durante ~3 s; só um segundo gesto nesse intervalo fecha a app. Testar com música a tocar.
+5. **Offline:** modo de avião, abrir pelo ícone, misturar.
+   - **Letras dentro da app:** Inter e Space Grotesk passam a ficheiros no repositório (sem Google Fonts), acompanhados do ficheiro da licença delas (OFL), como essa licença exige. Sem isto a app não fica igual offline, e o Google veria o IP de quem a abre.
+   - **Regra para o site:** "works offline" só se publica depois de este teste passar no CMF e no tablet.
+   - A app não contacta nenhum servidor depois de instalada (sem estatísticas dentro da app).
 
-**Decisão importante: o endereço definitivo**
-O browser guarda por endereço a app instalada e a licença para ler a pasta do set (fase 5). Se a app mudar de endereço, é preciso reinstalar e voltar a escolher a pasta.
-
-| Opção | Custo | Consequência |
-|---|---|---|
-| A. Comprar o domínio já e usar `mix.mikombo.app` desde o início (recomendado) | Preço do domínio (~1 ano) | Endereço definitivo; nunca há reimportação. |
-| B. Começar em `mikombo.pages.dev` (grátis) e mudar na fase 11 | Zero até à fase 11 | Uma reimportação das músicas (só tu, nessa altura). |
-
-**Recomendação:** B, se ainda houver dúvida sobre abrir ao público; A, se já tiveres a certeza. Para uso pessoal, reimportar uma vez é um incómodo pequeno.
-
-**Decidido (14/12/2026): A.** A fase 2 só começa depois de comprado o mikombo.app; a app fica em `mix.mikombo.app` desde o início.
-
-**Entregável:** app a funcionar no endereço próprio, com publicação automática.
+**Entregável:** Mikombo instalado nos dois aparelhos, com ícone, em ecrã inteiro, offline.
 
 ```
 PARA O EDGAR
-- Rever e fazer "Merge" de cada pedido; ligar o Cloudflare e o domínio quando chegar o passo 2.
+- Instalar no CMF e no tablet, pôr em modo de avião e misturar 10 minutos.
 ```
 
 ---
 
 ## Estado atual
 
-- **Fase 2 (14/12):** em curso. Pedidos 1 (documentação) e 2 (Cloudflare Workers, app em mix.mikombo.app) feitos; pedido 3 (teste automático, com regra no GitHub) feito; pedido 4 (separar em ficheiros) feito; pedido 5 (tirar o cabeçalho do claude.ai) feito; pedido 6 (registo de erros) feito, referência do teste aprovada a 15/12.
-- **Domínio (14/12):** mikombo.app comprado no Cloudflare. Fase 2 desbloqueada.
-- **Método (13/12):** o do Fokard em versão leve (ver "Como se trabalha"), a montar na fase 2.
-- **Fase 0:** quase fechada. Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. Falta: tablet nas duas orientações, sessão de 1 hora, chamada com Não incomodar.
-- **Fase 1:** fechada. Nome Mikombo; mikombo.app comprado a 14/12.
-- **Fase 3:** fechada a 13/12. Logótipo A + 2 aprovado e exportado (`mikombo-logo.zip`, para `icons/` e `brand/` no repositório).
+- **Fase 4:** atual. Começa pela ronda de passagem (testes em aparelho abertos das fases 0 e 2, ver acima).
+- **Fase 2:** fechada a 15/12. Repositório, Cloudflare Workers em `mix.mikombo.app`, teste automático com regra no GitHub, separação em ficheiros, cabeçalho do claude.ai retirado, registo de erros; app testada no CMF. Arquivo.
+- **Fase 0:** fechada a 15/12. Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. Os testes que faltavam (tablet, sessão de 1 hora, chamada com Não incomodar) passaram para a ronda de passagem da fase 4. Arquivo.
+- **Fases 1 e 3:** fechadas. Nome Mikombo; mikombo.app comprado a 14/12; logótipo A + 2 em `icons/` e `brand/`. Arquivo.
+- **Domínio (14/12):** mikombo.app no Cloudflare; a app está em `mix.mikombo.app`.
 - **Fases 6 e 7:** adiantadas no protótipo, porque não dependem do nome.
 - **Por fazer em código:** fase 4 (instalável), fase 5 (sets e géneros), resto da fase 7 (retomar a sessão, teste de 2 horas), fase 8 (textos num só ficheiro) e o MIDI da fase 9.
-- Protótipo: "Mikombo" publicado no claude.ai, versão 21 (21/11/2026, código limpo sem mudanças visíveis). É a base do código da fase 2.
+- Código: no repositório, a partir do protótipo v21 (claude.ai, 21/11/2026), separado em ficheiros e com o registo de erros. Versão oficial em `mix.mikombo.app`; cada pedido tem um endereço de teste.
 - Mockups do site: canvas "Mikombo - site" no claude.ai.
 
 ```
 PRÓXIMO PASSO
-- Fase 2: pedido 6 (registo de erros), depois pedido 7 (teste no CMF e no tablet).
-- Em paralelo: fechar a fase 0 (tablet, sessão de 1 hora, chamada com Não incomodar).
+- Fase 4: ronda de passagem, a começar pelos testes no tablet, a sessão de 1 hora e a chamada com Não incomodar.
 ```
 
 ---
@@ -84,7 +78,7 @@ O método do Fokard em versão leve (decidido a 13/12/2026): fica o que lá func
 2. **O Claude** lê `CLAUDE.md` (e só as secções de `PRODUTO.md` e `FASES.md` que a tarefa pede), apresenta as opções (quando existem) num bloco DECISÃO e espera pela resposta.
 3. **O Edgar** decide.
 4. **O Claude** faz uma só alteração, pequena e testável, num pedido (pull request) com mensagem clara.
-5. **O teste automático** corre no GitHub (menos de 1 min, browser simulado): mexe em todos os controlos em vários tamanhos de ecrã e carrega ficheiros reais. Se algo partir, o pedido fica parado e o Claude corrige antes de te pedir alguma coisa.
+5. **O teste automático** corre no GitHub (~1 min, browser simulado): mexe em todos os controlos em vários tamanhos de ecrã e carrega ficheiros reais. Se algo partir, o pedido fica parado e o Claude corrige antes de te pedir alguma coisa.
 6. **O Cloudflare Workers** cria um endereço de teste só para esse pedido e comenta-o no pedido. A versão oficial não muda.
 7. **O Edgar** abre o endereço de teste no telemóvel ou no tablet e experimenta.
 8. **Se estiver bom,** o Edgar carrega em "Merge" no GitHub e a versão oficial é publicada em 1-2 minutos. Se não, diz o que falhou e volta-se ao passo 4.
@@ -115,9 +109,9 @@ Estão no `CLAUDE.md` (lido em cada conversa).
 
 | # | Fase | Horas (Claude + Edgar) | Ponto de decisão |
 |---|---|---|---|
-| 0 | Validar o protótipo | 1-2 | Continuar? |
+| 0 | Validar o protótipo (fechada, arquivo) | 1-2 | Continuar? |
 | 1 | Nome novo, marca e domínio (fechada, arquivo) | 2-3 | Nome final e terminação do domínio |
-| 2 | Repositório e endereço | 2-3 | Workers (decidido); domínio comprado |
+| 2 | Repositório e endereço (fechada, arquivo) | 2-3 | Workers (decidido); domínio comprado |
 | 3 | Logótipo (fechada, arquivo) | 2-4 | Escolha entre 3 direções |
 | 4 | App instalável (PWA) | 2-4 | - |
 | 5 | Sets e géneros (a pasta é a pen) | 3-5 | - |
@@ -133,60 +127,6 @@ Estão no `CLAUDE.md` (lido em cada conversa).
 **Total até ao site publicado (fases 0-11):** cerca de 30-50 h. Com margem para imprevistos (aparelhos, browsers, formatos de ficheiro, regras do Android), conta com até ~60 h.
 
 **Calendário realista:** a 6-10 h por semana, 5 a 8 semanas até ao site, incluindo as duas semanas de uso real.
-
----
-
-## Fase 0 - Validar o protótipo
-
-**Onde estamos.** O protótipo "Mesa Simples" funciona no CMF (Ecosia): som, pitch, nudge, EQ, faders, crossfader e pré-escuta.
-
-**Conteúdo**
-- Testar no tablet Lenovo, na horizontal e na vertical (e anotar o modelo exato e a versão do Android).
-- Testar no Firefox para Android.
-- Testar a pré-escuta com auscultadores com fio e, se possível, com cabo Y e coluna.
-- Uma sessão de uma hora: estabilidade, aquecimento, bateria.
-
-**Entregável:** lista curta do que correu bem e mal em cada aparelho e browser.
-
-**Ponto de decisão:** o som e a ergonomia convencem nos dois aparelhos? Se sim, fase 1. Se não, corrigir no protótipo antes de avançar.
-
-```
-PARA O EDGAR
-- Abrir a Mesa Simples no tablet e no Firefox do CMF, e anotar o que notares.
-```
-
----
-
-## Fase 4 - App instalável (PWA)
-
-**Referência (14/12/2026):** o Vibes (MIT) tem service worker e manifesto para funcionar offline; ver como resolveu antes de escrever o do Mikombo. Código aproveitado fica com a nota em `THIRD-PARTY.md`.
-
-**Conteúdo**
-1. **Manifesto:** nome, ícones da fase 3, cor de fundo `#111214`, ecrã inteiro, orientação livre.
-2. **Service worker:** guarda os ficheiros da app para funcionar offline; atualiza-se quando há versão nova (com aviso discreto "Nova versão. Recarregar?", para nunca recarregar a meio de uma mistura).
-3. **Instalação:** testar "Instalar" / "Adicionar ao ecrã inicial" no CMF e no tablet.
-   - **Botão INSTALL na app**, só enquanto a app corre no browser (desaparece de vez depois de instalada; não é um controlo da mesa).
-     - **Chrome e derivados** (Ecosia, Edge, Brave, Samsung Internet): a app guarda o evento `beforeinstallprompt` e, ao tocar em INSTALL, abre a janela de instalação do sistema (toque + confirmar "Instalar"). Exige endereço próprio com HTTPS e manifesto.
-     - **Se o utilizador recusou** e o Chrome ainda não deixa pedir de novo: o botão mostra o caminho pelo menu (⋮ › Install app), nunca fica sem resposta.
-     - **Firefox Android e iPhone/iPad:** os browsers não permitem que a página peça a instalação; o botão mostra 2 linhas com o caminho (Firefox: ⋮ › Add to Home screen; iPhone: Share › Add to Home Screen).
-     - Se a app já estiver instalada, o botão não aparece.
-   - **No site:** segundo botão no topo, "INSTALL · NO APP STORE", ao lado de OPEN THE MIXER, que abre o item HOW TO INSTALL (primeiro "tap INSTALL at the top", depois os caminhos pelo menu para Chrome, Firefox e iPhone; instalar em casa, com internet, antes da festa).
-4. **Ecrã inteiro:**
-   - **Android:** manifesto com `"display": "fullscreen"` (e `"display_override"` com `"standalone"` como alternativa). Esconde a barra de notificações e a de navegação; aparecem ao deslizar da borda e voltam a esconder-se. Confirmar no Chrome/Ecosia e no Firefox.
-   - **iPhone/iPad:** o iOS não aceita ecrã inteiro em apps web. Usar `apple-mobile-web-app-capable` e a barra de estado `black-translucent`, com a app a desenhar-se por baixo (respeitando as margens seguras), para a barra se fundir com o fundo escuro. Na horizontal, o iOS esconde-a sozinho.
-   - Confirmar que o modo horizontal no telemóvel ganha o espaço que faltava.
-   - **Proteção contra o gesto "voltar" (Android):** na app instalada, o gesto de voltar a partir da borda fecha a app. O Mikombo regista um passo no histórico ao abrir; o primeiro "voltar" é apanhado e mostra no sítio dos avisos "SWIPE BACK AGAIN TO CLOSE" durante ~3 s; só um segundo gesto nesse intervalo fecha a app. Testar com música a tocar.
-5. **Offline:** modo de avião, abrir pelo ícone, misturar.
-   - **Letras dentro da app:** Inter e Space Grotesk passam a ficheiros no repositório (sem Google Fonts), acompanhados do ficheiro da licença delas (OFL), como essa licença exige. Sem isto a app não fica igual offline, e o Google veria o IP de quem a abre.
-   - **Regra para o site:** "works offline" só se publica depois de este teste passar no CMF e no tablet.
-   - A app não contacta nenhum servidor depois de instalada (sem estatísticas dentro da app).
-
-**Entregável:** Mikombo instalado nos dois aparelhos, com ícone, em ecrã inteiro, offline.
-
-```
-PARA O EDGAR
-- Instalar no CMF e no tablet, pôr em modo de avião e misturar 10 minutos.
-```
 
 ---
 
@@ -240,7 +180,7 @@ PARA O EDGAR
 
 ## Fase 7 - Robustez
 
-**Estado: parte feita no protótipo (11 nov.).** Feito: avisos de pausa pelo telemóvel, som interrompido e bateria fraca; retoma do som ao tocar no ecrã ou ao voltar à app; sem puxar-para-recarregar, duplo toque ou menu de pressão longa; confirmação ao fechar; botões de auscultadores ignorados. Confirmado no CMF: chamada pausa e a música volta quando acaba (o Android não deixa tocar por cima de uma chamada). Falta: 1 (as faixas só se reabrem sozinhas se vierem da pasta do set, fase 5; carregadas uma a uma, é preciso voltar a escolhê-las) e 7. O 6 (registo de erros) passou para a fase 2 (decisão de 13/12/2026).
+**Estado: parte feita no protótipo (11 nov.).** Feito: avisos de pausa pelo telemóvel, som interrompido e bateria fraca; retoma do som ao tocar no ecrã ou ao voltar à app; sem puxar-para-recarregar, duplo toque ou menu de pressão longa; confirmação ao fechar; botões de auscultadores ignorados. Confirmado no CMF: chamada pausa e a música volta quando acaba (o Android não deixa tocar por cima de uma chamada). Falta: 1 (as faixas só se reabrem sozinhas se vierem da pasta do set, fase 5; carregadas uma a uma, é preciso voltar a escolhê-las) e 7. O 6 (registo de erros) passou para a fase 2 (decisão de 13/12/2026) e ficou feito a 15/12.
 
 **Conteúdo**
 1. **Retomar a sessão:** faixas carregadas, posições, faders, EQ.
@@ -328,7 +268,6 @@ PARA O EDGAR
 2. **Endereços:**
    - `mikombo.app` → site no Carrd;
    - `mix.mikombo.app` → app no Cloudflare Workers;
-   - se a app estava em `mikombo.pages.dev`, reimportar as músicas no novo endereço.
 3. **DNS:** configurar no Cloudflare (o Claude guia registo a registo).
 4. **Texto do site em inglês**, com o tom definido: direto, humano, sem infantilidade. O Claude escreve, o Edgar revê.
 5. **Montar no Carrd** a direção inspirada no Vegga (ver `PRODUTO.md`, secção 11):
