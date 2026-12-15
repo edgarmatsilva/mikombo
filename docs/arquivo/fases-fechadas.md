@@ -1,6 +1,6 @@
 # Mikombo - Fases fechadas
 
-Arquivo. Conteúdo movido sem alterações do `FASES.md` (14/12/2026). Não é preciso ler em cada conversa.
+Arquivo. Conteúdo movido sem alterações do `FASES.md` (fases 1 e 3 a 14/12/2026; fases 0 e 2 a 15/12/2026, com uma linha de estado no topo). Não é preciso ler em cada conversa.
 
 ---
 
@@ -70,4 +70,72 @@ PARA O EDGAR
 ```
 PARA O EDGAR
 - Escolher uma das 3 direções (ou pedir mistura de duas).
+```
+
+---
+
+## Fase 0 - Validar o protótipo
+
+**Estado (15 dez.): fechada.** Feito: CMF no Ecosia e no Firefox, pré-escuta com auscultadores. O que faltava (tablet nas duas orientações, sessão de 1 hora, chamada com Não incomodar) passou para a ronda de passagem da fase 4 (decisão de 15/12/2026).
+
+**Onde estamos.** O protótipo "Mesa Simples" funciona no CMF (Ecosia): som, pitch, nudge, EQ, faders, crossfader e pré-escuta.
+
+**Conteúdo**
+- Testar no tablet Lenovo, na horizontal e na vertical (e anotar o modelo exato e a versão do Android).
+- Testar no Firefox para Android.
+- Testar a pré-escuta com auscultadores com fio e, se possível, com cabo Y e coluna.
+- Uma sessão de uma hora: estabilidade, aquecimento, bateria.
+
+**Entregável:** lista curta do que correu bem e mal em cada aparelho e browser.
+
+**Ponto de decisão:** o som e a ergonomia convencem nos dois aparelhos? Se sim, fase 1. Se não, corrigir no protótipo antes de avançar.
+
+```
+PARA O EDGAR
+- Abrir a Mesa Simples no tablet e no Firefox do CMF, e anotar o que notares.
+```
+
+---
+
+## Fase 2 - Repositório e endereço
+
+**Estado (15 dez.): fechada.** Pedidos 1 a 6 feitos e no `main`; pedido 7 feito no CMF (`mix.mikombo.app`, 15/12, sem problemas). O teste no tablet passou para a ronda de passagem da fase 4 (decisão de 15/12/2026).
+
+**Ronda de passagem (14/12/2026):** o passo 1 já está feito (falta só o README); o teste de 21/11 não estava guardado e é refeito (Playwright, só no GitHub Actions); os ficheiros de áudio do teste são gerados pelo próprio teste ou CC0, nunca música com direitos; o Google Fonts fica até à fase 4; o `strings.js` fica para a fase 8; Pages ou Workers decide-se antes de ligar o alojamento. Ver `DECISOES.md`.
+
+**Plano confirmado (14/12/2026), um pedido (pull request) por passo, cada um só depois do "Merge" do anterior:**
+1. Documentação: `CLAUDE.md`, regra dos passos, README, reorganização para gastar pouco contexto. *(feito, 14/12)*
+2. ~~DECISÃO Cloudflare Pages ou Workers~~ (decidido: Workers, 14/12); `wrangler.jsonc` e `.assetsignore`; ligar o repositório com builds de pré-visualização e `mix.mikombo.app`. *(feito, 14/12)*
+3. Teste automático no GitHub Actions, que compara tudo com a v21, e regra que bloqueia o "Merge" enquanto falha. *(feito, 14/12)*
+4. Separar o protótipo em `index.html`, `style.css`, `audio.js`, `controls.js`, `app.js` (até ~400 linhas cada), sem mudar nada. *(feito, 14/12)*
+5. Tirar o cabeçalho que o claude.ai acrescentou ao `index.html`, num pedido à parte. *(feito, 15/12)*
+6. Registo de erros: aviso que se toca (sem tapar controlos) e endereço `#log`; ecrã com COPY e CLOSE; só no aparelho. *(feito, 15/12)*
+7. Teste no CMF e no tablet, em `mix.mikombo.app`. *(CMF feito, 15/12; o tablet passou para a ronda de passagem da fase 4)*
+
+**Conteúdo (plano original)**
+1. *(Feito a 14/12/2026: repositório criado com `LICENSE`; o README entra no pedido 1.)* Criar o repositório público `edgarmatsilva/mikombo`, com licença GPL-3.0 (confirmada a 13/12/2026): escolher "GNU General Public License v3.0" na lista do GitHub ao criar o repositório (cria o ficheiro `LICENSE`). O README diz: "Copyright (C) 2026 Edgar Silva. Licensed under GPL-3.0-or-later. The Mikombo name and logo are not covered by the code license." 
+2. Pôr lá: o protótipo atual (a versão 21 publicada no claude.ai, de 21/11/2026, com a limpeza do código; não a cópia `mikombo-prototipo.html` anterior), renomeado `index.html`, `PRODUTO.md`, `FASES.md`, e um `CLAUDE.md` curto (menos de ~80 linhas) com as regras invioláveis, o mapa dos ficheiros, a fase atual e o que ler em cada conversa. A lista de regras que aqui estava passou para o próprio `CLAUDE.md`.
+3. **Teste automático:** o teste de comparação usado na limpeza de 21/11 passa a ficar no repositório e a correr no GitHub em cada pedido (pitch, volume, knobs, crossfader, teclado, CUE sem split, split, PLAY, barra em modo fino, ficheiros reais para o volume e o silêncio; 5 tamanhos de ecrã). Os ficheiros de áudio são gerados pelo próprio teste (tons e silêncios sintetizados) ou CC0, nunca música com direitos.
+4. Separar o protótipo em ficheiros (HTML, CSS, JS), sem mudar o comportamento. O teste automático confirma que nada mudou.
+5. Decidir entre Cloudflare Pages e Workers (decidido: Workers) e ligar o repositório: cada pedido ganha um endereço de teste; o "Merge" publica a versão oficial.
+6. **Registo de erros (antecipado da fase 7):** a app guarda no aparelho os últimos erros (com hora, aparelho e browser) e mostra-os num ecrã simples, aberto a partir do aviso de erro, com um botão para copiar o texto e colá-lo na conversa. Sem nenhum envio pela rede.
+7. Testar a app no novo endereço, no CMF e no tablet.
+
+**Decisão importante: o endereço definitivo**
+O browser guarda por endereço a app instalada e a licença para ler a pasta do set (fase 5). Se a app mudar de endereço, é preciso reinstalar e voltar a escolher a pasta.
+
+| Opção | Custo | Consequência |
+|---|---|---|
+| A. Comprar o domínio já e usar `mix.mikombo.app` desde o início (recomendado) | Preço do domínio (~1 ano) | Endereço definitivo; nunca há reimportação. |
+| B. Começar em `mikombo.pages.dev` (grátis) e mudar na fase 11 | Zero até à fase 11 | Uma reimportação das músicas (só tu, nessa altura). |
+
+**Recomendação:** B, se ainda houver dúvida sobre abrir ao público; A, se já tiveres a certeza. Para uso pessoal, reimportar uma vez é um incómodo pequeno.
+
+**Decidido (14/12/2026): A.** A fase 2 só começa depois de comprado o mikombo.app; a app fica em `mix.mikombo.app` desde o início.
+
+**Entregável:** app a funcionar no endereço próprio, com publicação automática.
+
+```
+PARA O EDGAR
+- Rever e fazer "Merge" de cada pedido; ligar o Cloudflare e o domínio quando chegar o passo 2.
 ```

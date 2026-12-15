@@ -192,9 +192,9 @@ Não existe uma mesa simples, livre, sem contas e ativa. O Mikombo preenche esse
 
 | Plataforma | Estado |
 |---|---|
-| Android, browsers Chromium (Chrome, Ecosia, Edge, Samsung Internet, Brave) | Alvo principal. Testado no CMF Phone 2 Pro (Ecosia). |
-| Android, Firefox | Alvo principal. A testar. |
-| Tablet Lenovo (Android 16) | Alvo principal. A testar. |
+| Android, browsers Chromium (Chrome, Ecosia, Edge, Samsung Internet, Brave) | Alvo principal. Testado no CMF Phone 2 Pro (Android 16; o browser diz o modelo "A001"), no Ecosia; em `mix.mikombo.app` a 15/12/2026. |
+| Android, Firefox | Alvo principal. Protótipo testado no CMF (fase 0). |
+| Tablet Lenovo (Android 16) | Alvo principal. A testar na ronda de passagem da fase 4 (o modelo exato aparece no `#log`). |
 | Computador (Chrome, Edge, Firefox) | Funciona; Firefox no Linux não oferece instalação, mas abre offline pelo endereço. |
 | iPhone/iPad (Safari) | Só se e quando a app for aberta ao público. Particularidades de áudio a resolver. |
 
@@ -236,7 +236,7 @@ No telemóvel, o cabo pode precisar de um adaptador USB-C → 3,5 mm **com DAC**
 | Domínio | `mikombo.app`, na Cloudflare Registrar (~8 USD no 1.º ano, ~14 USD/ano depois). `.app` obriga a HTTPS, que a PWA já exige. |
 | Redes | Instagram: @mikombo ocupado; usar @mikombo.app ou @mikomboapp. Mastodon: a verificar. |
 
-**Atenção:** o browser guarda a biblioteca de músicas por endereço. Mudar a app de endereço obriga a importar as músicas outra vez. Por isso convém fixar o endereço definitivo cedo (ver fase 2).
+**Atenção:** o browser guarda a biblioteca de músicas por endereço. Mudar a app de endereço obriga a importar as músicas outra vez. Por isso o endereço definitivo foi fixado logo na fase 2: `mix.mikombo.app` (decisão de 14/12/2026).
 
 ---
 
